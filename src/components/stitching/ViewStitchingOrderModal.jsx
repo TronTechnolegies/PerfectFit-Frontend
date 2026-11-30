@@ -43,28 +43,28 @@ export default function ViewStitchingOrderModal({ order, onClose, onRefresh }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-50 p-4 backdrop-blur-sm">
-      <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
+      <div className="bg-white w-full max-w-lg max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
         {/* HEADER */}
-        <div className="flex justify-between items-center px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 bg-gray-50/50 shrink-0">
           <div>
-            <h2 className="text-lg font-bold text-gray-800">Order Details</h2>
+            <h2 className="text-base sm:text-lg font-bold text-gray-800">Order Details</h2>
             <p className="text-[10px] text-gray-400 font-mono tracking-widest uppercase">#ORD-{order.id.toString().padStart(4, '0')}</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all">
+          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all cursor-pointer">
             <FiX className="text-gray-400" />
           </button>
         </div>
 
         {/* CONTENT */}
-        <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 flex-1 overflow-y-auto">
           {/* TOP INFO: STATUS & OUTFIT */}
-          <div className="flex justify-between items-start">
+          <div className="flex flex-wrap justify-between items-start gap-2">
             <div>
               <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">Outfit Type</p>
-              <h3 className="text-xl font-bold text-gray-800 leading-tight">{localOrder.outfit_type}</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-gray-800 leading-tight">{localOrder.outfit_type}</h3>
             </div>
-            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider ${
+            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider shrink-0 ${
               localOrder.status === 'pending' ? 'bg-pink-50 border-pink-100 text-pink-600' :
               localOrder.status === 'in_progress' ? 'bg-orange-50 border-orange-100 text-orange-600' :
               localOrder.status === 'ready' ? 'bg-green-50 border-green-100 text-green-600' :
@@ -75,7 +75,7 @@ export default function ViewStitchingOrderModal({ order, onClose, onRefresh }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* CUSTOMER INFO */}
             <div className="space-y-4">
               <div>
@@ -143,21 +143,21 @@ export default function ViewStitchingOrderModal({ order, onClose, onRefresh }) {
                   <FiDollarSign size={14} />
                   <p className="text-[10px] font-bold uppercase tracking-widest">Collect Remaining Balance</p>
                </div>
-               <div className="flex gap-2">
+               <div className="flex flex-col sm:flex-row gap-2">
                   <div className="relative flex-1">
                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">₹</span>
                      <input 
                         type="number"
                         value={paymentAmount}
                         onChange={(e) => setPaymentAmount(e.target.value)}
-                        className="w-full pl-8 pr-4 py-3 rounded-xl border border-gray-200 focus:border-pink-300 outline-none text-sm font-bold text-gray-700"
+                        className="w-full pl-8 pr-4 py-2.5 sm:py-3 rounded-xl border border-gray-200 focus:border-pink-300 outline-none text-sm font-bold text-gray-700"
                         placeholder="0.00"
                      />
                   </div>
                   <button 
                     onClick={handleCollectPayment}
                     disabled={isSubmitting || !paymentAmount}
-                    className="px-6 py-3 bg-pink-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-pink-100 hover:bg-pink-600 transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                    className="w-full sm:w-auto px-6 py-2.5 sm:py-3 bg-pink-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-pink-100 hover:bg-pink-600 transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isSubmitting ? <FiRefreshCw className="animate-spin" /> : <FiPlus />}
                     Record
@@ -168,10 +168,10 @@ export default function ViewStitchingOrderModal({ order, onClose, onRefresh }) {
         </div>
 
         {/* FOOTER */}
-        <div className="px-6 py-4 bg-gray-50/50 border-t border-gray-100 flex justify-end">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gray-50/50 border-t border-gray-100 flex justify-end shrink-0">
           <button 
             onClick={onClose}
-            className="px-6 py-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-50 transition-all shadow-sm"
+            className="w-full sm:w-auto px-6 py-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-50 transition-all shadow-sm cursor-pointer"
           >
             Close
           </button>

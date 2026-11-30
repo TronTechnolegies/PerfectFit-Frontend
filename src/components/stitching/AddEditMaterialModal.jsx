@@ -153,18 +153,18 @@ export default function AddEditMaterialModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 overflow-hidden">
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-lg rounded-xl overflow-hidden shadow-xl"
+        className="bg-white w-full max-w-lg max-h-[90vh] rounded-xl overflow-hidden shadow-xl flex flex-col"
       >
 
         {/* HEADER */}
 
-        <div className="flex justify-between items-center px-6 py-4 border-b border-[#00000014]">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#00000014] shrink-0">
 
-          <h2 className="font-bold text-gray-800">
+          <h2 className="font-bold text-gray-800 text-base sm:text-lg">
             {material ? "Edit Material" : "Add New Material"}
           </h2>
 
@@ -172,7 +172,7 @@ export default function AddEditMaterialModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-gray-400 hover:text-gray-600 p-1 cursor-pointer"
           >
             <FiX size={20} />
           </button>
@@ -181,7 +181,7 @@ export default function AddEditMaterialModal({
 
         {/* FORM */}
 
-        <div className="p-6 space-y-4 text-sm">
+        <div className="p-4 sm:p-6 space-y-4 text-sm flex-1 overflow-y-auto">
 
           {/* MATERIAL NAME */}
 
@@ -203,7 +203,7 @@ export default function AddEditMaterialModal({
 
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
             {/* COLOUR */}
 
@@ -250,7 +250,7 @@ export default function AddEditMaterialModal({
 
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
             {/* TOTAL STOCK */}
 
@@ -328,13 +328,13 @@ export default function AddEditMaterialModal({
 
         {/* FOOTER */}
 
-        <div className="p-6 border-t border-[#00000014] flex justify-end gap-3 bg-gray-50">
+        <div className="p-4 sm:p-6 border-t border-[#00000014] flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 bg-gray-50 shrink-0">
 
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium"
+            className="w-full sm:w-auto px-4 py-2 text-gray-600 hover:text-gray-800 font-medium border border-gray-200 sm:border-transparent rounded-lg cursor-pointer"
           >
             Cancel
           </button>
@@ -345,7 +345,7 @@ export default function AddEditMaterialModal({
               saving ||
               Number(form.available_stock) > Number(form.total_stock)
             }
-            className="bg-pink-500 text-white px-8 py-2 rounded-lg font-bold shadow-lg shadow-pink-100 hover:bg-pink-600 transition disabled:opacity-50"
+            className="w-full sm:w-auto bg-pink-500 text-white px-8 py-2 rounded-lg font-bold shadow-lg shadow-pink-100 hover:bg-pink-600 transition disabled:opacity-50 cursor-pointer"
           >
             {saving ? "Saving..." : "Save Material"}
           </button>

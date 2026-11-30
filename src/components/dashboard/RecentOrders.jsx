@@ -77,16 +77,16 @@ export default function RecentOrders() {
 
   return (
     <>
-      <div className="bg-white p-5 rounded-xl border border-[#00000014]">
-        <div className="flex justify-between mb-4">
-          <h3 className="font-semibold">Recent Orders</h3>
-          <button onClick={() => setOpen(true)} className="text-pink-500 text-sm cursor-pointer">
+      <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#00000014]">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-semibold text-gray-800">Recent Orders</h3>
+          <button onClick={() => setOpen(true)} className="text-pink-500 text-sm font-medium hover:underline cursor-pointer">
             View All
           </button>
         </div>
 
-        <div className="space-y-4">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto min-w-0">
+          <table className="w-full text-sm min-w-[520px]">
             <thead className="text-gray-400 text-xs border-b border-[#00000014] items-center">
               <tr>
                 <th className="text-left py-2">ORDER ID</th>

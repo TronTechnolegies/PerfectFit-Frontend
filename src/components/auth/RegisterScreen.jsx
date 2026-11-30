@@ -156,29 +156,29 @@ export default function RegisterScreen({
 
   return (
 
-    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-3 sm:p-4 md:p-6">
 
-      <div className="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-pink-100 p-6 md:p-8">
+      <div className="w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-pink-100 p-5 sm:p-8 my-4">
 
         {/* HEADER */}
 
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
 
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-4">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3 sm:mb-4">
 
-            <FiBriefcase size={30} />
+            <FiBriefcase size={28} />
 
           </div>
 
-          <h1 className="text-3xl font-black text-gray-800">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight">
             Start Your Free Trial
           </h1>
 
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-xs sm:text-sm text-gray-500 mt-1.5 sm:mt-2">
             Manage your business with Perfect Fit.
           </p>
 
-          <div className="mt-4 inline-flex px-4 py-2 rounded-full bg-green-50 text-green-600 text-sm font-semibold">
+          <div className="mt-3 sm:mt-4 inline-flex px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-green-50 text-green-600 text-xs sm:text-sm font-semibold border border-green-100">
             7 Days Free Access
           </div>
 
@@ -189,7 +189,7 @@ export default function RegisterScreen({
 
         <form onSubmit={handleRegister}>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
 
             {fields.map((field) => (
 
@@ -197,7 +197,7 @@ export default function RegisterScreen({
 
                 <label
                   htmlFor={field.name}
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2"
                 >
 
                   {field.label}
@@ -223,7 +223,7 @@ export default function RegisterScreen({
                       : undefined
                   }
                   placeholder={`Enter ${field.label.toLowerCase()}`}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-pink-500"
+                  className="w-full border border-gray-200 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base outline-none focus:border-pink-500 transition-colors"
                 />
 
                 {errors[field.name] && (
@@ -247,7 +247,7 @@ export default function RegisterScreen({
 
             <div
               role="alert"
-              className="mt-5 bg-red-50 text-red-600 text-sm p-3 rounded-xl"
+              className="mt-4 sm:mt-5 bg-red-50 text-red-600 text-xs sm:text-sm p-3 rounded-xl border border-red-100"
             >
 
               {renderError(
@@ -264,7 +264,7 @@ export default function RegisterScreen({
           <button
             type="submit"
             disabled={loading}
-            className="mt-6 w-full flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 text-white py-3.5 rounded-xl font-semibold disabled:opacity-50"
+            className="mt-5 sm:mt-6 w-full flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 active:scale-[0.99] text-white py-3 sm:py-3.5 rounded-xl font-semibold text-sm sm:text-base disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-pink-100"
           >
 
             {loading ? (
@@ -287,9 +287,9 @@ export default function RegisterScreen({
 
         {/* BACK TO LOGIN */}
 
-        <div className="text-center mt-6">
+        <div className="text-center mt-5 sm:mt-6">
 
-          <span className="text-sm text-gray-500">
+          <span className="text-xs sm:text-sm text-gray-500">
             Already have an account?{" "}
           </span>
 
@@ -297,7 +297,7 @@ export default function RegisterScreen({
             type="button"
             disabled={loading}
             onClick={onBack}
-            className="text-pink-600 font-semibold text-sm hover:underline"
+            className="text-pink-600 font-semibold text-xs sm:text-sm hover:underline cursor-pointer"
           >
             Sign In
           </button>

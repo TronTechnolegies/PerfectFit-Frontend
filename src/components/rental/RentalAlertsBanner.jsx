@@ -28,7 +28,7 @@ export default function RentalAlertsBanner() {
   if (totalAlerts === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
       {alerts.overdue_alterations.length > 0 && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex gap-4 items-start">
           <div className="bg-red-100 p-2 rounded-lg text-red-600">

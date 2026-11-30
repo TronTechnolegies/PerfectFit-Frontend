@@ -186,15 +186,15 @@ export default function PlatformDashboard() {
 
       {/* PAGE HEADER */}
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
 
         <div>
 
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight">
             Platform Overview
           </h1>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Monitor registered companies and free trials.
           </p>
 
@@ -202,9 +202,9 @@ export default function PlatformDashboard() {
 
         <button
           onClick={loadDashboard}
-          className="flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm hover:bg-gray-50"
+          className="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm hover:bg-gray-50 transition-colors cursor-pointer shadow-xs"
         >
-          <FiRefreshCw />
+          <FiRefreshCw className={loading ? "animate-spin" : ""} />
           Refresh
         </button>
 
@@ -213,7 +213,7 @@ export default function PlatformDashboard() {
 
       {/* STATS CARDS */}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-5">
 
         {stats.map((item) => {
 
@@ -223,20 +223,20 @@ export default function PlatformDashboard() {
 
             <div
               key={item.title}
-              className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm"
+              className="bg-white border border-gray-100 rounded-2xl p-4 sm:p-5 shadow-xs"
             >
 
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${item.color}`}>
+              <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center ${item.color}`}>
 
-                <Icon size={23} />
+                <Icon size={22} />
 
               </div>
 
-              <p className="text-sm text-gray-500 mt-4">
+              <p className="text-xs sm:text-sm text-gray-500 mt-3 sm:mt-4">
                 {item.title}
               </p>
 
-              <h2 className="text-3xl font-bold text-gray-800 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mt-1">
                 {item.value ?? 0}
               </h2>
 
@@ -251,21 +251,21 @@ export default function PlatformDashboard() {
 
       {/* TODAY REGISTRATION */}
 
-      <div className="bg-pink-50 border border-pink-100 rounded-2xl p-5 flex items-center justify-between">
+      <div className="bg-pink-50 border border-pink-100 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 
         <div>
 
-          <h3 className="font-semibold text-gray-800">
+          <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
             Today's Registrations
           </h3>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
             New companies registered today.
           </p>
 
         </div>
 
-        <h2 className="text-3xl font-bold text-pink-600">
+        <h2 className="text-2xl sm:text-3xl font-bold text-pink-600">
           {data.registrations_today ?? 0}
         </h2>
 
@@ -274,23 +274,23 @@ export default function PlatformDashboard() {
 
       {/* RECENT COMPANIES */}
 
-      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-gray-100 rounded-2xl shadow-xs overflow-hidden">
 
-        <div className="p-5 border-b border-gray-100">
+        <div className="p-4 sm:p-5 border-b border-gray-100">
 
-          <h2 className="font-bold text-gray-800">
+          <h2 className="font-bold text-gray-800 text-base sm:text-lg">
             Recent Companies
           </h2>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
             Latest registered companies.
           </p>
 
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto min-w-0">
 
-          <table className="w-full text-sm text-left whitespace-nowrap">
+          <table className="w-full text-sm text-left whitespace-nowrap min-w-[650px]">
 
             <thead className="bg-gray-50 text-gray-500">
 

@@ -243,18 +243,18 @@ export default function InventoryTable({ onItemsChange }) {
 
   return (
     <div className="bg-white rounded-xl border border-[#00000014] overflow-hidden">
-      <div className="flex flex-col md:flex-row justify-between gap-3 p-4 border-b border-[#00000014]">
-        <div className="flex gap-2 w-full md:max-w-xl">
+      <div className="flex flex-col sm:flex-row justify-between gap-3 p-3.5 sm:p-4 border-b border-[#00000014]">
+        <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full md:max-w-xl">
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by name, code, or category..."
-            className="border border-[#00000014] px-4 py-2 rounded-lg w-full outline-none text-sm focus:border-pink-300 transition-all"
+            className="border border-[#00000014] px-3.5 sm:px-4 py-2 rounded-lg w-full outline-none text-sm focus:border-pink-300 transition-all"
           />
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="border border-[#00000014] px-3 py-2 rounded-lg outline-none text-sm bg-white font-medium text-gray-700 focus:border-pink-300"
+            className="border border-[#00000014] px-3 py-2 rounded-lg outline-none text-sm bg-white font-medium text-gray-700 focus:border-pink-300 w-full sm:w-auto shrink-0"
           >
             <option value="All">All Statuses</option>
             <option value="Available">Available</option>
@@ -264,7 +264,7 @@ export default function InventoryTable({ onItemsChange }) {
             <option value="Under Alteration">Under Alteration</option>
           </select>
         </div>
-        <button onClick={openCreateModal} className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-100 active:scale-95 shrink-0">
+        <button onClick={openCreateModal} className="w-full sm:w-auto bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-100 active:scale-95 shrink-0 flex items-center justify-center cursor-pointer">
           + Add New Item
         </button>
       </div>
@@ -274,21 +274,21 @@ export default function InventoryTable({ onItemsChange }) {
       {loading ? (
         <Loader />
       ) : filteredItems.length === 0 ? (
-        <div className="p-6 text-sm text-gray-500">No inventory items found.</div>
+        <div className="p-6 text-sm text-gray-500 text-center sm:text-left">No inventory items found.</div>
       ) : (
         <>
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="hidden md:block overflow-x-auto min-w-0">
+            <table className="w-full text-sm min-w-[800px]">
               <thead className="text-gray-400 bg-[#F9FAFB] border-b border-[#00000014]">
                 <tr>
-                  <th className="text-left p-4 font-medium">ITEM</th>
-                  <th className="text-left p-4 font-medium">CODE</th>
-                  <th className="text-left p-4 font-medium">CATEGORY</th>
-                  <th className="text-left p-4 font-medium">TOTAL/AVAILABLE</th>
-                  <th className="text-left p-4 font-medium">RENT PRICE</th>
-                  <th className="text-left p-4 font-medium">CONDITION</th>
-                  <th className="text-left p-4 font-medium">STATUS</th>
-                  <th className="p-4 font-medium text-center">ACTIONS</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">ITEM</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">CODE</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">CATEGORY</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">TOTAL/AVAILABLE</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">RENT PRICE</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">CONDITION</th>
+                  <th className="text-left p-3.5 sm:p-4 font-medium">STATUS</th>
+                  <th className="p-3.5 sm:p-4 font-medium text-center">ACTIONS</th>
                 </tr>
               </thead>
 
@@ -299,21 +299,21 @@ export default function InventoryTable({ onItemsChange }) {
                     className="border-b border-[#00000014] hover:bg-gray-50/50 transition cursor-pointer"
                     onClick={() => handleRowClick(item)}
                   >
-                    <td className="p-4 flex items-center gap-3">
+                    <td className="p-3.5 sm:p-4 flex items-center gap-3">
                      <ProtectedImage
                         src={item.img}
                         alt=""
-                        className="w-10 h-10 rounded-lg shadow-sm border border-gray-100 object-cover"
+                        className="w-10 h-10 rounded-lg shadow-sm border border-gray-100 object-cover shrink-0"
                       />
                       <span className="font-medium text-gray-800">{item.name}</span>
                     </td>
 
-                    <td className="p-4 font-mono text-xs text-gray-500 uppercase">{item.code}</td>
-                    <td className="p-4 text-gray-600">{item.category}</td>
-                    <td className="p-4 text-gray-600">{item.stock}</td>
-                    <td className="p-4 font-semibold text-gray-700 font-mono text-xs">Rs. {item.rental_price}</td>
+                    <td className="p-3.5 sm:p-4 font-mono text-xs text-gray-500 uppercase">{item.code}</td>
+                    <td className="p-3.5 sm:p-4 text-gray-600">{item.category}</td>
+                    <td className="p-3.5 sm:p-4 text-gray-600">{item.stock}</td>
+                    <td className="p-3.5 sm:p-4 font-semibold text-gray-700 font-mono text-xs">Rs. {item.rental_price}</td>
 
-                    <td className="p-4">
+                    <td className="p-3.5 sm:p-4">
                       <span
                         className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
                           conditionStyle[item.condition] || "bg-gray-100 text-gray-600"
@@ -323,13 +323,13 @@ export default function InventoryTable({ onItemsChange }) {
                       </span>
                     </td>
 
-                    <td className="p-4">
+                    <td className="p-3.5 sm:p-4">
                       <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${statusStyle[item.status]}`}>
                         {item.status}
                       </span>
                     </td>
 
-                    <td className="p-4">
+                    <td className="p-3.5 sm:p-4">
                       <div className="flex gap-4 justify-center" onClick={(e) => e.stopPropagation()}>
                         <FiEdit 
                           className="cursor-pointer hover:text-pink-500 transition text-gray-400" 
@@ -347,40 +347,59 @@ export default function InventoryTable({ onItemsChange }) {
             </table>
           </div>
 
-          <div className="md:hidden space-y-4 p-4">
+          <div className="md:hidden space-y-3 sm:space-y-4 p-3.5 sm:p-4">
             {paginatedItems.map((item) => (
-              <div key={item.id} className="border border-[#00000014] rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
+              <div 
+                key={item.id} 
+                className="border border-[#00000014] rounded-xl p-3.5 sm:p-4 hover:shadow-sm transition cursor-pointer bg-white"
+                onClick={() => handleRowClick(item)}
+              >
+                <div className="flex items-center gap-3 mb-2.5">
                   <ProtectedImage
                     src={item.img}
                     alt=""
-                    className="w-10 h-10 rounded-lg shadow-sm border border-gray-100 object-cover"
+                    className="w-12 h-12 rounded-lg shadow-sm border border-gray-100 object-cover shrink-0"
                   />
-                  <div>
-                    <p className="font-medium">{item.name}</p>
-                    <p className="text-xs text-gray-400">{item.code}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-gray-800 text-sm truncate">{item.name}</p>
+                    <p className="text-xs text-gray-400 font-mono uppercase">{item.code}</p>
                   </div>
                 </div>
 
-                <div className="text-sm space-y-1">
-                  <p>Category: {item.category}</p>
-                  <p>Size: <span className="font-bold text-pink-500">{item.size}</span></p>
-                  <p>Stock: {item.stock}</p>
-                  <p>Price: Rs. {item.rental_price}</p>
+                <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 bg-gray-50/50 p-2.5 rounded-lg border border-gray-100 my-2">
+                  <p><span className="text-gray-400 font-medium">Category:</span> {item.category}</p>
+                  <p><span className="text-gray-400 font-medium">Size:</span> <span className="font-bold text-pink-500">{item.size}</span></p>
+                  <p><span className="text-gray-400 font-medium">Stock:</span> {item.stock}</p>
+                  <p><span className="text-gray-400 font-medium">Rent:</span> <span className="font-semibold text-gray-700 font-mono">Rs. {item.rental_price}</span></p>
                 </div>
 
-                <div className="flex justify-between mt-3">
-                  <span className={`text-xs px-2 py-1 rounded ${statusStyle[item.status]}`}>
+                <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-100" onClick={(e) => e.stopPropagation()}>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${statusStyle[item.status]}`}>
                     {item.status}
                   </span>
 
-                  <div className="flex gap-3">
-                    <FiEye className="cursor-pointer" onClick={() => setSelectedItem(item)} />
-                    <FiEdit className="cursor-pointer" onClick={() => openEditModal(item)} />
-                    <FiTrash2
-                      className="cursor-pointer text-red-500"
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={() => handleRowClick(item)}
+                      className="p-1.5 text-gray-500 hover:text-pink-500 hover:bg-pink-50 rounded-lg transition"
+                      title="View Details"
+                    >
+                      <FiEye size={16} />
+                    </button>
+                    <button 
+                      onClick={() => openEditModal(item)}
+                      className="p-1.5 text-gray-500 hover:text-pink-500 hover:bg-pink-50 rounded-lg transition"
+                      title="Edit Item"
+                    >
+                      <FiEdit size={16} />
+                    </button>
+                    <button
                       onClick={() => setDeleteTarget(item)}
-                    />
+                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition"
+                      title="Delete Item"
+                    >
+                      <FiTrash2 size={16} />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -389,16 +408,17 @@ export default function InventoryTable({ onItemsChange }) {
           
           {/* FOOTER / PAGINATION */}
           {filteredItems.length > 0 && (
-            <div className="flex justify-between items-center p-4 border-t border-[#00000014] bg-gray-50/30">
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-3.5 sm:p-4 border-t border-[#00000014] bg-gray-50/30">
+              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center sm:text-left">
                 Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredItems.length)} of {filteredItems.length} items
               </p>
               
-              <div className="flex gap-1">
+              <div className="flex items-center flex-wrap justify-center gap-1">
                 <button 
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(currentPage - 1)}
-                  className="p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-1.5 sm:p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  aria-label="Previous Page"
                 >
                   <FiChevronLeft size={16} />
                 </button>
@@ -407,7 +427,7 @@ export default function InventoryTable({ onItemsChange }) {
                   <button
                     key={i + 1}
                     onClick={() => setCurrentPage(i + 1)}
-                    className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold transition-all ${
                       currentPage === i + 1 
                       ? 'bg-pink-500 text-white shadow-md shadow-pink-100' 
                       : 'text-gray-400 hover:bg-white border border-transparent hover:border-gray-200'
@@ -420,7 +440,8 @@ export default function InventoryTable({ onItemsChange }) {
                 <button 
                   disabled={currentPage === totalPages || totalPages === 0}
                   onClick={() => setCurrentPage(currentPage + 1)}
-                  className="p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-1.5 sm:p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  aria-label="Next Page"
                 >
                   <FiChevronRight size={16} />
                 </button>

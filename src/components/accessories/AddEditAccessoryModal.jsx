@@ -74,19 +74,19 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
   const categories = ["Formal", "Casual", "Jewelry", "Essentials", "Other"];
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[60] p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[60] p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200"
+        className="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col"
       >
         {/* HEADER */}
-        <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100 bg-gray-50/30">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-pink-100 rounded-lg">
               <FiPackage className="text-pink-600" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-gray-800">
+              <h2 className="text-base sm:text-lg font-bold text-gray-800">
                 {accessory ? "Edit Accessory" : "Add New Accessory"}
               </h2>
               <p className="text-[10px] text-gray-400 font-medium uppercase tracking-widest">
@@ -97,19 +97,19 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
           <button
             type="button"
             onClick={onClose}
-            className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 hover:text-gray-600"
+            className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 hover:text-gray-600 cursor-pointer"
           >
             <FiX />
           </button>
         </div>
 
-        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 flex-1 overflow-y-auto">
           {/* LEFT COLUMN: IMAGE */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                 Product Image
              </label>
-             <div className="relative group aspect-square rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 overflow-hidden flex items-center justify-center hover:border-pink-300 transition-colors">
+             <div className="relative group aspect-square max-w-[200px] sm:max-w-none mx-auto w-full rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 overflow-hidden flex items-center justify-center hover:border-pink-300 transition-colors">
                 {imagePreview ? (
                    <ProtectedImage
                       src={imagePreview}
@@ -122,7 +122,7 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
                       <p className="text-[10px] text-gray-400 font-bold uppercase">No Image Uploaded</p>
                    </div>
                 )}
-                <label className="absolute inset-0 cursor-pointer bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold uppercase tracking-widest">
+                <label className="absolute inset-0 cursor-pointer bg-black/30 sm:bg-black/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold uppercase tracking-widest">
                    <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
                    Change Image
                 </label>
@@ -149,7 +149,7 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {/* CATEGORY */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
@@ -192,7 +192,7 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {/* STOCK */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
@@ -236,18 +236,18 @@ export default function AddEditAccessoryModal({ onClose, onSave, accessory = nul
         </div>
 
         {/* FOOTER */}
-        <div className="px-6 py-5 bg-gray-50/30 border-t border-gray-100 flex justify-end gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-5 bg-gray-50/30 border-t border-gray-100 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:shadow-sm transition-all text-sm"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:shadow-sm transition-all text-sm cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-8 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm flex items-center gap-2"
+            className="w-full sm:w-auto px-8 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             {saving ? (
               <FiRefreshCw className="animate-spin" />

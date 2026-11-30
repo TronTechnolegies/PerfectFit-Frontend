@@ -153,45 +153,45 @@ export default function Accessories() {
   };
 
   return (
-    <div className="space-y-6 pt-4">
+    <div className="space-y-4 sm:space-y-6 pt-2 sm:pt-4">
       {/* HEADER & STATS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 flex items-center gap-4 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
-          <div className="p-4 bg-pink-50 rounded-xl text-pink-500 group-hover:scale-110 transition-transform">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-gray-100 flex items-center gap-3 sm:gap-4 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+          <div className="p-3 sm:p-4 bg-pink-50 rounded-xl text-pink-500 group-hover:scale-110 transition-transform shrink-0">
             <FiShoppingBag size={24} />
           </div>
-          <div>
-            <h1 className="text-lg font-semibold text-gray-800 tracking-tight">
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-lg font-semibold text-gray-800 tracking-tight truncate">
               Accessories Studio
             </h1>
-            <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
+            <p className="text-[11px] sm:text-xs text-gray-400 font-bold uppercase tracking-widest truncate">
               Manage your retail inventory
             </p>
           </div>
-          <div className="absolute top-0 right-0 w-32 h-32 bg-pink-50/20 rounded-full translate-x-16 -translate-y-16" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-pink-50/20 rounded-full translate-x-16 -translate-y-16 pointer-events-none" />
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 flex items-center gap-4 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
-          <div className="p-4 bg-green-50 rounded-xl text-green-500 group-hover:scale-110 transition-transform">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-gray-100 flex items-center gap-3 sm:gap-4 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+          <div className="p-3 sm:p-4 bg-green-50 rounded-xl text-green-500 group-hover:scale-110 transition-transform shrink-0">
             <FiTrendingUp size={24} />
           </div>
-          <div>
-            <h1 className="text-xl font-semibold text-gray-800 tracking-tight">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-semibold text-gray-800 tracking-tight truncate">
               ₹ {sales.reduce((sum, s) => sum + s.total_price, 0).toLocaleString()}
             </h1>
-            <p className="text-xs text-gray-400 font-bold uppercase tracking-widest text-green-600">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-green-600 truncate">
               Total Sales Revenue
             </p>
           </div>
-          <div className="absolute top-0 right-0 w-32 h-32 bg-green-50/10 rounded-full translate-x-16 -translate-y-16" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-green-50/10 rounded-full translate-x-16 -translate-y-16 pointer-events-none" />
         </div>
       </div>
 
       {/* TABS */}
-      <div className="flex gap-4 border-b border-gray-100 px-2">
+      <div className="flex gap-2 sm:gap-4 border-b border-gray-100 px-1 sm:px-2 overflow-x-auto no-scrollbar whitespace-nowrap">
         <button
           onClick={() => setActiveTab("products")}
-          className={`pb-3 px-6 text-sm font-medium cursor-pointer transition-all relative ${
+          className={`pb-3 px-4 sm:px-6 text-sm font-medium cursor-pointer transition-all relative shrink-0 ${
             activeTab === "products" ? "text-pink-600" : "text-gray-400 hover:text-gray-600"
           }`}
         >
@@ -202,7 +202,7 @@ export default function Accessories() {
         </button>
         <button
           onClick={() => setActiveTab("sales")}
-          className={`pb-2 px-4 text-sm font-medium transition-all ${
+          className={`pb-3 px-4 sm:px-6 text-sm font-medium cursor-pointer transition-all relative shrink-0 ${
             activeTab === "sales" ? "text-pink-600" : "text-gray-400 hover:text-gray-600"
           }`}
         >

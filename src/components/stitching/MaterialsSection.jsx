@@ -61,12 +61,12 @@ export default function MaterialsSection() {
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* TABS */}
-      <div className="flex gap-4 border-b border-[#00000014]">
+      <div className="flex gap-2 sm:gap-4 border-b border-[#00000014] overflow-x-auto no-scrollbar whitespace-nowrap">
         <button
           onClick={() => setActiveTab("inventory")}
-          className={`pb-2 px-4 text-xs font-bold uppercase tracking-widest transition-all ${
+          className={`pb-2.5 px-3 sm:px-4 text-xs font-bold uppercase tracking-widest transition-all shrink-0 cursor-pointer ${
             activeTab === "inventory"
               ? "border-b-2 border-pink-500 text-pink-500"
               : "text-gray-400 hover:text-gray-600"
@@ -78,7 +78,7 @@ export default function MaterialsSection() {
         </button>
         <button
           onClick={() => setActiveTab("history")}
-          className={`pb-2 px-4 text-xs font-bold uppercase tracking-widest transition-all ${
+          className={`pb-2.5 px-3 sm:px-4 text-xs font-bold uppercase tracking-widest transition-all shrink-0 cursor-pointer ${
             activeTab === "history"
               ? "border-b-2 border-pink-500 text-pink-500"
               : "text-gray-400 hover:text-gray-600"
@@ -92,7 +92,7 @@ export default function MaterialsSection() {
 
       {activeTab === "inventory" ? (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 sm:gap-4">
             <div className="relative w-full sm:w-72">
                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                <input 
@@ -108,14 +108,15 @@ export default function MaterialsSection() {
                 setEditingMaterial(null);
                 setIsModalOpen(true);
               }}
-              className="bg-pink-500 text-white px-6 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-pink-600 shadow-lg shadow-pink-100 transition active:scale-95"
+              className="w-full sm:w-auto bg-pink-500 text-white px-6 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-pink-600 shadow-lg shadow-pink-100 transition active:scale-95 cursor-pointer"
             >
               <FiPlus /> Add Material
             </button>
           </div>
 
       <div className="bg-white rounded-xl border border-[#00000014] overflow-hidden shadow-sm">
-        <table className="w-full text-sm text-left">
+        <div className="overflow-x-auto min-w-0">
+          <table className="w-full text-sm text-left min-w-[750px]">
           <thead className="bg-gray-50/50 text-gray-400 border-b border-[#00000014]">
               <tr>
                 <th className="p-4 font-bold uppercase tracking-wider text-[10px]">Image</th>
@@ -199,38 +200,41 @@ export default function MaterialsSection() {
             )}
           </tbody>
         </table>
+        </div>
 
         {/* FOOTER / PAGINATION */}
-        <div className="flex justify-between items-center p-4 border-t border-gray-100 bg-gray-50/30">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredMaterials.length)} of {filteredMaterials.length} fabrics
-          </p>
-          
-          <div className="flex gap-1">
-            <button 
-              disabled={currentPage === 1}
-              onClick={() => paginate(currentPage - 1)}
-              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-            >
-              <FiChevronLeft size={14} />
-            </button>
+        {filteredMaterials.length > 0 && (
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-3.5 sm:p-4 border-t border-gray-100 bg-gray-50/30">
+            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center sm:text-left">
+              {`Showing ${indexOfFirstItem + 1} to ${Math.min(indexOfLastItem, filteredMaterials.length)} of ${filteredMaterials.length} fabrics`}
+            </p>
             
-            <button
-              onClick={() => paginate(currentPage)}
-              className="w-8 h-8 rounded-lg text-xs font-bold bg-pink-500 text-white shadow-md shadow-pink-100"
-            >
-              {currentPage}
-            </button>
+            <div className="flex items-center gap-1">
+              <button 
+                disabled={currentPage === 1}
+                onClick={() => paginate(currentPage - 1)}
+                className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+              >
+                <FiChevronLeft size={14} />
+              </button>
+              
+              <button
+                onClick={() => paginate(currentPage)}
+                className="w-8 h-8 rounded-lg text-xs font-bold bg-pink-500 text-white shadow-md shadow-pink-100"
+              >
+                {currentPage}
+              </button>
 
-            <button 
-              disabled={currentPage === totalPages || totalPages === 0}
-              onClick={() => paginate(currentPage + 1)}
-              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-            >
-              <FiChevronRight size={14} />
-            </button>
+              <button 
+                disabled={currentPage === totalPages || totalPages === 0}
+                onClick={() => paginate(currentPage + 1)}
+                className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+              >
+                <FiChevronRight size={14} />
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
           </div>
         ) : (

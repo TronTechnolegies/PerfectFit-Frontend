@@ -41,17 +41,17 @@ export default function RecentOrdersModal({ onClose }) {
   const filtered = orders.filter((o) => o.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <div className="bg-white w-[90%] max-w-5xl rounded-xl p-6">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-3 sm:p-4 md:p-6 overflow-hidden">
+      <div className="bg-white w-full max-w-5xl max-h-[90vh] rounded-xl border border-[#00000014] p-4 sm:p-6 flex flex-col shadow-xl overflow-hidden">
         {/* HEADER */}
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="font-semibold text-lg">Recent Orders</h2>
-          <FiX className="cursor-pointer" onClick={onClose} />
+        <div className="flex justify-between items-center mb-4 shrink-0">
+          <h2 className="font-semibold text-base sm:text-lg text-gray-800">Recent Orders</h2>
+          <FiX className="cursor-pointer text-gray-500 hover:text-gray-700 text-lg" onClick={onClose} />
         </div>
 
         {/* SEARCH */}
-        <div className="flex items-center border border-[#00000014] rounded-lg px-3 py-2 mb-4">
-          <FiSearch className="text-gray-400" />
+        <div className="flex items-center border border-[#00000014] rounded-lg px-3 py-2 mb-4 shrink-0">
+          <FiSearch className="text-gray-400 shrink-0" />
           <input
             type="text"
             placeholder="Search by order ID, customer name..."
@@ -62,8 +62,8 @@ export default function RecentOrdersModal({ onClose }) {
         </div>
 
         {/* TABLE */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto min-w-0 flex-1">
+          <table className="w-full text-sm min-w-[600px]">
             <thead className="text-gray-400 text-xs border-b border-[#00000014] items-center">
               <tr>
                 <th className="text-left py-2">ORDER ID</th>
@@ -98,7 +98,7 @@ export default function RecentOrdersModal({ onClose }) {
                   </td>
 
                   <td>
-                    <button className="text-pink-500 text-xs cursor-pointer">View Details</button>
+                    <button className="text-pink-500 text-xs cursor-pointer hover:underline">View Details</button>
                   </td>
                 </tr>
               ))}
@@ -107,12 +107,12 @@ export default function RecentOrdersModal({ onClose }) {
         </div>
 
         {/* FOOTER */}
-        <div className="flex justify-between items-center mt-4">
-          <p className="text-xs text-gray-400">Showing {filtered.length} orders</p>
+        <div className="flex flex-col-reverse sm:flex-row justify-between items-center gap-3 mt-4 pt-3 border-t border-[#00000014] shrink-0">
+          <p className="text-xs text-gray-400 text-center sm:text-left">Showing {filtered.length} orders</p>
 
           <button
             onClick={onClose}
-            className="bg-pink-500 text-white px-4 py-2 rounded-lg cursor-pointer text-sm"
+            className="w-full sm:w-auto bg-pink-500 hover:bg-pink-600 text-white px-5 py-2 rounded-lg cursor-pointer text-sm font-medium transition-colors"
           >
             Close
           </button>

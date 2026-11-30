@@ -32,13 +32,13 @@ export default function RentalTodayWork({ onAlterationClick }) {
     alerts.returns_tomorrow.length;
 
   return (
-    <div className="bg-white p-5 rounded-xl border border-[#00000014] shadow-sm flex flex-col h-full max-h-[800px]">
+    <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#00000014] shadow-sm flex flex-col h-full max-h-[800px]">
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h3 className="font-bold text-gray-800 tracking-tight text-sm">Today's Work</h3>
+          <h3 className="font-bold text-gray-800 tracking-tight text-xs sm:text-sm">Today's Work</h3>
           <p className="text-[9px] text-gray-400 font-bold uppercase">Priority Tasks</p>
         </div>
-        <span className={`text-[10px] font-black px-2 py-1 rounded-full ${totalTasks > 0 ? 'bg-pink-100 text-pink-600' : 'bg-gray-100 text-gray-400'}`}>
+        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${totalTasks > 0 ? 'bg-pink-100 text-pink-600' : 'bg-gray-100 text-gray-400'}`}>
           {totalTasks} {totalTasks === 1 ? 'Task' : 'Tasks'}
         </span>
       </div>

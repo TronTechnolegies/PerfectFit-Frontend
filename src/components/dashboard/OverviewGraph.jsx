@@ -3,22 +3,22 @@ import { AreaChart, Area, XAxis, Tooltip, ResponsiveContainer, CartesianGrid, YA
 
 export default function OverviewGraph({ history = [] }) {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-[#00000010] shadow-sm">
+    <div className="bg-white p-4 sm:p-6 rounded-2xl border border-[#00000010] shadow-sm min-w-0">
       {/* HEADER */}
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-6">
         <div>
           <h3 className="font-bold text-gray-800 tracking-tight">Revenue Performance</h3>
           <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Last 7 Days Activity</p>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase bg-gray-50 px-3 py-1 rounded-full border border-gray-100">
+        <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase bg-gray-50 px-3 py-1 rounded-full border border-gray-100 self-start sm:self-auto">
           <span className="w-2 h-2 bg-pink-500 rounded-full animate-pulse"></span>
           Live Data
         </div>
       </div>
 
       {/* CHART */}
-      <div className="h-[280px] w-full">
+      <div className="h-[240px] sm:h-[280px] w-full min-w-0 overflow-hidden">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={history} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             <defs>

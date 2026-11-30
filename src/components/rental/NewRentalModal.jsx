@@ -190,28 +190,28 @@ export default function NewRentalModal({ onClose, onSave }) {
 
   if (successData) {
     return (
-      <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-50 p-4 backdrop-blur-sm">
-        <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl p-10 text-center space-y-6 animate-in zoom-in duration-300">
-           <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FiCheckCircle size={40} className="text-green-500" />
+      <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
+        <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-10 text-center space-y-5 sm:space-y-6 animate-in zoom-in duration-300">
+           <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <FiCheckCircle size={36} className="text-green-500" />
            </div>
            <div>
-              <h2 className="text-2xl font-black text-gray-800 tracking-tight">Rental Created!</h2>
-              <p className="text-gray-400 font-medium mt-1">Order #ORD-{successData.id.toString().padStart(4, '0')} has been recorded.</p>
+              <h2 className="text-xl sm:text-2xl font-black text-gray-800 tracking-tight">Rental Created!</h2>
+              <p className="text-xs sm:text-sm text-gray-400 font-medium mt-1">Order #ORD-{successData.id.toString().padStart(4, '0')} has been recorded.</p>
            </div>
            
-           <div className="flex flex-col gap-3 pt-4">
+           <div className="flex flex-col gap-2.5 sm:gap-3 pt-3 sm:pt-4">
               <button 
                 type="button"
                 onClick={() => setShowInvoice(true)}
-                className="w-full py-4 bg-pink-500 text-white rounded-2xl font-black shadow-lg shadow-pink-100 hover:bg-pink-600 transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-xs"
+                className="w-full py-3.5 sm:py-4 bg-pink-500 text-white rounded-xl sm:rounded-2xl font-black shadow-lg shadow-pink-100 hover:bg-pink-600 transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-xs cursor-pointer"
               >
                 <FiDownload /> Download Invoice
               </button>
               <button 
                 type="button"
                 onClick={onClose}
-                className="w-full py-4 bg-gray-50 text-gray-400 rounded-2xl font-black hover:bg-gray-100 transition-all uppercase tracking-widest text-xs"
+                className="w-full py-3.5 sm:py-4 bg-gray-50 text-gray-400 rounded-xl sm:rounded-2xl font-black hover:bg-gray-100 transition-all uppercase tracking-widest text-xs cursor-pointer"
               >
                 Done
               </button>
@@ -229,26 +229,26 @@ export default function NewRentalModal({ onClose, onSave }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
       <form 
         onSubmit={handleSubmit}
         className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[90vh]"
       >
-        <div className="flex justify-between items-center px-8 py-5 border-b border-gray-100 bg-gray-50/30">
+        <div className="flex justify-between items-center px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
           <div>
-            <h2 className="text-xl font-bold text-gray-800">New Rental Order</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-800">New Rental Order</h2>
             <p className="text-xs text-gray-400 mt-0.5">Create a new booking and track payments</p>
           </div>
-          <button type="button" onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all">
-            <FiX className="text-gray-400" />
+          <button type="button" onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 hover:text-gray-600 cursor-pointer">
+            <FiX />
           </button>
         </div>
 
-        <div className="p-8 space-y-8 overflow-y-auto">
+        <div className="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8 flex-1 overflow-y-auto">
           {/* CUSTOMER SECTION */}
           <section>
-            <h3 className="text-xs font-bold text-pink-500 uppercase tracking-widest mb-4">Customer Details</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <h3 className="text-xs font-bold text-pink-500 uppercase tracking-widest mb-3 sm:mb-4">Customer Details</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-gray-500 ml-1">Full Name</label>
                 <input
@@ -287,13 +287,13 @@ export default function NewRentalModal({ onClose, onSave }) {
 
           {/* ITEM SECTION */}
           <section className="pt-4 border-t border-gray-50">
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-4">
               <h3 className="text-xs font-bold text-pink-500 uppercase tracking-widest">Items & Availability</h3>
-              <div className="flex gap-2">
+              <div className="flex gap-2 w-full sm:w-auto">
                 <input 
                   type="text" 
                   placeholder="Scan Barcode here..." 
-                  className="border border-gray-200 rounded-lg px-3 py-1 text-sm outline-none focus:border-pink-300 w-48 font-mono"
+                  className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-pink-300 w-full sm:w-48 font-mono"
                   value={barcodeInput}
                   onChange={e => setBarcodeInput(e.target.value)}
                   onKeyDown={e => {
@@ -304,7 +304,7 @@ export default function NewRentalModal({ onClose, onSave }) {
                   }}
                   disabled={scanning}
                 />
-                <button type="button" onClick={() => handleBarcodeScan()} disabled={scanning || !barcodeInput} className="bg-gray-800 text-white px-3 py-1 rounded-lg text-xs font-bold disabled:opacity-50">
+                <button type="button" onClick={() => handleBarcodeScan()} disabled={scanning || !barcodeInput} className="bg-gray-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold disabled:opacity-50 shrink-0 cursor-pointer">
                   {scanning ? '...' : 'Scan'}
                 </button>
               </div>
@@ -486,7 +486,7 @@ export default function NewRentalModal({ onClose, onSave }) {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 md:col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:col-span-2">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-gray-500 ml-1">From Date</label>
                 <input
@@ -583,7 +583,7 @@ export default function NewRentalModal({ onClose, onSave }) {
                 </button>
               </div>
               {payments.map((p, idx) => (
-                <div key={idx} className="flex gap-2 items-start">
+                <div key={idx} className="flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-start">
                   <div className="flex-1">
                     <input
                       type="number"
@@ -674,18 +674,18 @@ export default function NewRentalModal({ onClose, onSave }) {
           </section>
         </div>
 
-        <div className="px-8 py-5 border-t border-gray-100 bg-gray-50/30 flex justify-end gap-3">
+        <div className="px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 border-t border-gray-100 bg-gray-50/30 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 shrink-0">
           <button 
             type="button" 
             onClick={onClose} 
-            className="px-6 py-2.5 rounded-xl font-medium text-gray-600 hover:bg-white hover:shadow-sm transition-all text-sm"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-medium text-gray-600 hover:bg-white hover:shadow-sm transition-all text-sm cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-10 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm"
+            className="w-full sm:w-auto px-8 sm:px-10 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm cursor-pointer"
           >
             {saving ? "Creating..." : "Confirm Booking"}
           </button>

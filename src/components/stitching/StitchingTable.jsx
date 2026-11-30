@@ -91,8 +91,8 @@ export default function StitchingTable({ orders, loading, onRefresh, setToast })
   return (
     <div className="bg-white rounded-xl border border-[#00000014] overflow-hidden">
       {/* TOP */}
-      <div className="flex flex-col md:flex-row justify-between gap-3 p-4 border-b border-[#00000014]">
-        <div className="flex items-center gap-3 w-full md:max-w-md">
+      <div className="flex flex-col sm:flex-row justify-between gap-3 p-3.5 sm:p-4 border-b border-[#00000014]">
+        <div className="flex items-center gap-2 sm:gap-3 w-full sm:max-w-md">
           <div className="relative w-full">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -104,26 +104,24 @@ export default function StitchingTable({ orders, loading, onRefresh, setToast })
           </div>
           <button 
             onClick={onRefresh}
-            className="p-2 hover:bg-gray-100 rounded-lg transition"
+            className="p-2 hover:bg-gray-100 rounded-lg transition shrink-0 cursor-pointer"
             title="Refresh"
           >
             <FiRefreshCw className={loading ? "animate-spin text-pink-500" : "text-gray-400"} />
           </button>
         </div>
 
-        <div className="flex gap-3">
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-100 active:scale-95"
-          >
-            + New Order
-          </button>
-        </div>
+        <button 
+          onClick={() => setIsModalOpen(true)}
+          className="w-full sm:w-auto bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-100 active:scale-95 shrink-0 flex items-center justify-center cursor-pointer"
+        >
+          + New Order
+        </button>
       </div>
 
       {/* TABLE */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto min-w-0">
+        <table className="w-full text-sm min-w-[750px]">
           <thead className="text-gray-400 bg-gray-50/50 border-b border-[#00000014]">
             <tr>
               <th className="text-left p-4 font-bold text-[10px] uppercase tracking-wider">ORDER ID</th>
@@ -228,43 +226,47 @@ export default function StitchingTable({ orders, loading, onRefresh, setToast })
       </div>
 
       {/* FOOTER / PAGINATION */}
-      <div className="flex justify-between items-center p-4 border-t border-[#00000014] bg-gray-50/30">
-        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-          Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredOrders.length)} of {filteredOrders.length} orders
-        </p>
-        
-        <div className="flex gap-1">
-          <button 
-            disabled={currentPage === 1}
-            onClick={() => paginate(currentPage - 1)}
-            className="p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-          >
-            <FiChevronLeft size={16} />
-          </button>
+      {filteredOrders.length > 0 && (
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-3.5 sm:p-4 border-t border-[#00000014] bg-gray-50/30">
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center sm:text-left">
+            {`Showing ${indexOfFirstItem + 1} to ${Math.min(indexOfLastItem, filteredOrders.length)} of ${filteredOrders.length} orders`}
+          </p>
           
-          {[...Array(totalPages)].map((_, i) => (
-            <button
-              key={i + 1}
-              onClick={() => paginate(i + 1)}
-              className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                currentPage === i + 1 
-                ? 'bg-pink-500 text-white shadow-md shadow-pink-100' 
-                : 'text-gray-400 hover:bg-white border border-transparent hover:border-gray-200'
-              }`}
+          <div className="flex items-center flex-wrap justify-center gap-1">
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => paginate(currentPage - 1)}
+              className="p-1.5 sm:p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+              aria-label="Previous Page"
             >
-              {i + 1}
+              <FiChevronLeft size={16} />
             </button>
-          ))}
+            
+            {[...Array(totalPages)].map((_, i) => (
+              <button
+                key={i + 1}
+                onClick={() => paginate(i + 1)}
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  currentPage === i + 1 
+                  ? 'bg-pink-500 text-white shadow-md shadow-pink-100' 
+                  : 'text-gray-400 hover:bg-white border border-transparent hover:border-gray-200'
+                }`}
+              >
+                {i + 1}
+              </button>
+            ))}
 
-          <button 
-            disabled={currentPage === totalPages || totalPages === 0}
-            onClick={() => paginate(currentPage + 1)}
-            className="p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-          >
-            <FiChevronRight size={16} />
-          </button>
+            <button 
+              disabled={currentPage === totalPages || totalPages === 0}
+              onClick={() => paginate(currentPage + 1)}
+              className="p-1.5 sm:p-2 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+              aria-label="Next Page"
+            >
+              <FiChevronRight size={16} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {isModalOpen && (
         <NewStitchingOrderModal

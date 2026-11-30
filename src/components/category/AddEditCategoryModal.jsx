@@ -35,21 +35,21 @@ export default function AddEditCategoryModal({ category, saving, onClose, onSave
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 overflow-hidden backdrop-blur-sm">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-md rounded-xl border border-[#00000014] overflow-hidden"
+        className="bg-white w-full max-w-md max-h-[90vh] rounded-xl border border-[#00000014] flex flex-col shadow-xl overflow-hidden"
       >
-        <div className="flex justify-between items-center px-6 py-4 border-b border-[#00000014]">
-          <h2 className="font-semibold">{category ? "Edit Category" : "Add New Category"}</h2>
-          <FiX onClick={onClose} className="cursor-pointer" />
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#00000014] shrink-0">
+          <h2 className="font-semibold text-base sm:text-lg text-gray-800">{category ? "Edit Category" : "Add New Category"}</h2>
+          <FiX onClick={onClose} className="cursor-pointer text-gray-500 hover:text-gray-700 text-lg" />
         </div>
 
-        <div className="p-6 space-y-4 text-sm">
+        <div className="p-4 sm:p-6 space-y-4 text-sm flex-1 overflow-y-auto">
           <div>
-            <label className="block text-gray-700 mb-1">Category Name</label>
+            <label className="block text-gray-700 font-medium mb-1.5 text-xs sm:text-sm">Category Name</label>
             <input
-              className="input w-full"
+              className="border border-[#00000014] px-3.5 sm:px-4 py-2 rounded-lg w-full outline-none text-sm focus:border-pink-300 transition-all"
               name="name"
               value={form.name}
               onChange={handleChange}
@@ -59,9 +59,9 @@ export default function AddEditCategoryModal({ category, saving, onClose, onSave
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1">Prefix</label>
+            <label className="block text-gray-700 font-medium mb-1.5 text-xs sm:text-sm">Prefix</label>
             <input
-              className="input w-full"
+              className="border border-[#00000014] px-3.5 sm:px-4 py-2 rounded-lg w-full outline-none text-sm focus:border-pink-300 transition-all uppercase"
               name="prefix"
               value={form.prefix}
               onChange={handleChange}
@@ -74,14 +74,14 @@ export default function AddEditCategoryModal({ category, saving, onClose, onSave
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 px-6 py-4 border-t border-[#00000014]">
-          <button type="button" onClick={onClose} className="border px-4 py-2 rounded-lg text-sm">
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#00000014] shrink-0 bg-gray-50/50">
+          <button type="button" onClick={onClose} className="w-full sm:w-auto px-4 py-2 border border-[#00000014] rounded-lg text-sm text-gray-600 hover:bg-gray-100 transition cursor-pointer">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm disabled:opacity-60"
+            className="w-full sm:w-auto bg-pink-500 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-pink-600 transition disabled:opacity-60 cursor-pointer"
           >
             {saving ? "Saving..." : category ? "Save Changes" : "Add Category"}
           </button>

@@ -304,7 +304,7 @@ export default function StoreDetailsForm() {
 
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-gray-100 rounded-xl p-6 space-y-6"
+      className="bg-white border border-gray-100 rounded-xl p-4 sm:p-6 space-y-6 min-w-0"
     >
 
       {/* HEADER */}
@@ -508,12 +508,12 @@ export default function StoreDetailsForm() {
 
       {/* SAVE */}
 
-      <div className="flex justify-end">
+      <div className="flex flex-col sm:flex-row sm:justify-end">
 
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center gap-2 bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-50"
         >
 
           <FiSave />

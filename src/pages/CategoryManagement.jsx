@@ -63,18 +63,18 @@ export default function CategoryManagement() {
   };
 
   return (
-    <div className="space-y-6 pt-4">
-      <div className="flex justify-between items-center">
+    <div className="space-y-4 sm:space-y-6 pt-2 sm:pt-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">Categories</h1>
-          <p className="text-sm text-gray-500">Manage item categories and prefixes</p>
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-800">Categories</h1>
+          <p className="text-xs sm:text-sm text-gray-500">Manage item categories and prefixes</p>
         </div>
         <button
           onClick={() => {
             setEditingCategory(null);
             setIsModalOpen(true);
           }}
-          className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-pink-600 transition shadow-sm"
+          className="w-full sm:w-auto bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-pink-600 transition shadow-sm cursor-pointer flex items-center justify-center"
         >
           + Add New Category
         </button>

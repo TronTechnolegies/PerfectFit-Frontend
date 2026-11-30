@@ -93,26 +93,26 @@ export default function AlterationModal({ order, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
       <div className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[90vh]">
-        <div className="flex justify-between items-center px-8 py-5 border-b border-gray-100 bg-gray-50/30">
+        <div className="flex justify-between items-center px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
           <div>
-            <h2 className="text-xl font-bold text-gray-800">Alterations for ORD-{order.id.toString().padStart(4, '0')}</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-800">Alterations for ORD-{order.id.toString().padStart(4, '0')}</h2>
             <p className="text-xs text-gray-400 mt-0.5">{order.customer?.name} - {order.status.replace("_", " ")}</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all">
-            <FiX className="text-gray-400" />
+          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 cursor-pointer">
+            <FiX />
           </button>
         </div>
 
-        <div className="p-8 space-y-6 overflow-y-auto flex-1 bg-gray-50/20">
+        <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 overflow-y-auto flex-1 bg-gray-50/20">
           
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-2">
             <h3 className="text-sm font-bold text-gray-700">Existing Alterations</h3>
             {!adding && (
               <button 
                 onClick={() => setAdding(true)}
-                className="flex items-center gap-2 px-3 py-1.5 bg-pink-50 text-pink-600 rounded-lg text-xs font-bold hover:bg-pink-100 transition-colors"
+                className="flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 bg-pink-50 text-pink-600 rounded-lg text-xs font-bold hover:bg-pink-100 transition-colors cursor-pointer shrink-0"
               >
                 <FiPlus /> Add Alteration
               </button>
@@ -120,18 +120,18 @@ export default function AlterationModal({ order, onClose }) {
           </div>
 
           {adding && (
-            <form onSubmit={handleCreate} className="bg-white p-5 rounded-xl shadow-sm border border-pink-100 space-y-4 animate-in fade-in slide-in-from-top-2">
+            <form onSubmit={handleCreate} className="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-pink-100 space-y-4 animate-in fade-in slide-in-from-top-2">
               <div className="flex justify-between items-center mb-2">
                   <h4 className="text-xs font-bold text-pink-500 uppercase tracking-widest">New Alteration</h4>
-                  <button type="button" onClick={() => setAdding(false)} className="text-gray-400 hover:text-gray-600"><FiX /></button>
+                  <button type="button" onClick={() => setAdding(false)} className="text-gray-400 hover:text-gray-600 cursor-pointer"><FiX /></button>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 mb-1.5">Product</label>
                   <select 
                     value={newAlt.product_id}
                     onChange={e => setNewAlt({...newAlt, product_id: e.target.value})}
-                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-100 focus:border-pink-400 outline-none transition-all"
+                    className="w-full px-3.5 sm:px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-100 focus:border-pink-400 outline-none transition-all"
                     required
                   >
                     <option value="">Select product...</option>
@@ -140,7 +140,7 @@ export default function AlterationModal({ order, onClose }) {
                     ))}
                   </select>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs font-semibold text-gray-600 mb-1.5">Alteration Area (e.g. Hip, Sleeve)</label>
                   <input 
                     type="text"
@@ -185,7 +185,7 @@ export default function AlterationModal({ order, onClose }) {
                 </label>
               </div>
               <div className="flex justify-end mt-4">
-                  <button type="submit" className="px-5 py-2.5 bg-pink-500 text-white font-bold text-sm rounded-xl hover:bg-pink-600 shadow-md shadow-pink-200 transition-all">
+                  <button type="submit" className="w-full sm:w-auto px-5 py-2.5 bg-pink-500 text-white font-bold text-sm rounded-xl hover:bg-pink-600 shadow-md shadow-pink-200 transition-all cursor-pointer">
                       Save Alteration
                   </button>
               </div>

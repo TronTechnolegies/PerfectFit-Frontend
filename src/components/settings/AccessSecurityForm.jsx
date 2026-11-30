@@ -85,7 +85,7 @@ export default function AccessSecurityForm() {
 
       {/* ACCOUNT INFORMATION */}
 
-      <div className="bg-white rounded-2xl border border-gray-200 p-6">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 min-w-0">
 
         <div className="flex items-center gap-3 mb-6">
 
@@ -151,7 +151,7 @@ export default function AccessSecurityForm() {
 
       {/* CHANGE PASSWORD */}
 
-      <div className="bg-white rounded-2xl border border-gray-200 p-6">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 min-w-0">
 
         <div className="flex items-center gap-3 mb-6">
 
@@ -227,7 +227,7 @@ export default function AccessSecurityForm() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-xl font-medium disabled:opacity-50"
+            className="w-full sm:w-auto bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-xl font-medium disabled:opacity-50"
           >
 
             {loading

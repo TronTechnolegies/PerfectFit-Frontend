@@ -44,11 +44,11 @@ export default function RentalDetailModal({ order, onClose, onRefresh, onAlterat
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4 backdrop-blur-sm overflow-y-auto">
-        <div className="bg-white w-full max-w-2xl rounded-2xl h-[90%] shadow-2xl overflow-hidden overflow-y-auto  border border-gray-100 my-8">
-          <div className="flex justify-between items-center px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+      <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
+        <div className="bg-white w-full max-w-2xl rounded-2xl max-h-[90vh] shadow-2xl overflow-hidden border border-gray-100 flex flex-col">
+          <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 bg-gray-50/50 shrink-0">
             <div>
-              <h2 className="text-xl font-bold text-gray-800 flex items-center gap-3">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3 flex-wrap">
                 Order {order.order_code || `ORD-${order.id.toString().padStart(4, '0')}`}
                 <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold border ${statusColor}`}>
                   {order.status.replace("_", " ")}
@@ -56,30 +56,30 @@ export default function RentalDetailModal({ order, onClose, onRefresh, onAlterat
               </h2>
               <p className="text-xs text-gray-500 mt-1 font-medium">{order.booking_type.replace("_", " ")}</p>
             </div>
-            <button onClick={onClose} className="p-2 hover:bg-gray-200 rounded-full transition-colors bg-white shadow-sm border border-gray-100">
+            <button onClick={onClose} className="p-2 hover:bg-gray-200 rounded-full transition-colors bg-white shadow-sm border border-gray-100 shrink-0 cursor-pointer">
               <FiX className="text-gray-500" />
             </button>
           </div>
 
-          <div className="p-6 space-y-6">
+          <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 flex-1 overflow-y-auto">
             
             {/* Action Bar */}
-            <div className="flex flex-wrap gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 p-3.5 sm:p-4 bg-gray-50 rounded-xl border border-gray-100">
               <button 
                 onClick={() => onAlterationClick(order)}
-                className="flex items-center gap-2 px-4 py-2 bg-purple-50 text-purple-600 rounded-lg text-sm font-bold hover:bg-purple-100 border border-purple-200 transition-colors shadow-sm"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-purple-50 text-purple-600 rounded-lg text-sm font-bold hover:bg-purple-100 border border-purple-200 transition-colors shadow-sm cursor-pointer"
               >
                 <FiScissors className="inline mr-1" /> Alterations
                 {order.alterations_count > 0 && <span className="bg-purple-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">{order.alterations_count}</span>}
               </button>
 
-              <div className="flex-1"></div>
+              <div className="hidden sm:block flex-1"></div>
 
               {order.status === 'PRE_BOOKED' && (
                 <button 
                   onClick={handlePickup}
                   disabled={loading}
-                  className="flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-md disabled:opacity-50"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   <FiTruck /> Mark as Collected
                 </button>
@@ -88,7 +88,7 @@ export default function RentalDetailModal({ order, onClose, onRefresh, onAlterat
               {((order.status === 'ACTIVE' || order.status === 'OVERDUE') && !order.is_returned) && (
                 <button 
                   onClick={() => setShowReturnModal(true)}
-                  className="flex items-center gap-2 px-5 py-2 bg-green-600 text-white rounded-lg text-sm font-bold hover:bg-green-700 transition-colors shadow-md"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2 bg-green-600 text-white rounded-lg text-sm font-bold hover:bg-green-700 transition-colors shadow-md cursor-pointer"
                 >
                   <FiCheckCircle /> Process Return
                 </button>
@@ -96,7 +96,7 @@ export default function RentalDetailModal({ order, onClose, onRefresh, onAlterat
             </div>
 
             {/* Details Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               
               {/* Customer Info */}
               <div className="space-y-3">

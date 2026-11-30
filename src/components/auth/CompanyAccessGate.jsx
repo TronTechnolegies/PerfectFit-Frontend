@@ -168,25 +168,25 @@ export default function CompanyAccessGate({ children }) {
 
   return (
 
-    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-3 sm:p-4 md:p-6 font-sans">
 
-      <div className="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-pink-100 p-8 text-center">
+      <div className="w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-pink-100 p-5 sm:p-8 text-center">
 
-        <div className="w-20 h-20 mx-auto rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mb-6">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 sm:mb-6">
 
-          <Icon size={36} />
+          <Icon size={32} />
 
         </div>
 
 
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight">
           {title}
         </h1>
 
 
         {company?.name && (
 
-          <p className="text-pink-600 font-semibold mt-2">
+          <p className="text-sm sm:text-base text-pink-600 font-semibold mt-1.5 sm:mt-2">
 
             {company.name}
 
@@ -195,7 +195,7 @@ export default function CompanyAccessGate({ children }) {
         )}
 
 
-        <p className="text-sm text-gray-500 leading-relaxed mt-4">
+        <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mt-3 sm:mt-4">
 
           {description}
 
@@ -205,13 +205,13 @@ export default function CompanyAccessGate({ children }) {
         {company?.trial_ends_at &&
           company.subscription_status === "trial" && (
 
-          <div className="bg-gray-50 rounded-xl p-4 mt-6">
+          <div className="bg-gray-50 rounded-xl p-3.5 sm:p-4 mt-4 sm:mt-6 border border-gray-100">
 
             <p className="text-xs text-gray-500">
               Trial Expiry Date
             </p>
 
-            <p className="font-semibold text-gray-800 mt-1">
+            <p className="font-semibold text-gray-800 text-sm sm:text-base mt-1">
 
               {new Date(
                 company.trial_ends_at
@@ -224,7 +224,7 @@ export default function CompanyAccessGate({ children }) {
         )}
 
 
-        <div className="bg-blue-50 text-blue-700 text-sm rounded-xl p-4 mt-5">
+        <div className="bg-blue-50 text-blue-700 text-xs sm:text-sm rounded-xl p-3 sm:p-4 mt-4 sm:mt-5 border border-blue-100">
 
           Your existing business data remains saved.
 
@@ -236,7 +236,7 @@ export default function CompanyAccessGate({ children }) {
         <button
           onClick={handleCheckAccess}
           disabled={checking}
-          className="mt-6 w-full flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 text-white rounded-xl py-3.5 font-semibold disabled:opacity-50"
+          className="mt-5 sm:mt-6 w-full flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 active:scale-[0.99] text-white rounded-xl py-3 sm:py-3.5 font-semibold text-sm sm:text-base disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-pink-100"
         >
 
           <FiRefreshCw
@@ -255,7 +255,7 @@ export default function CompanyAccessGate({ children }) {
         <button
           onClick={logout}
           disabled={checking}
-          className="mt-3 w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-3 text-gray-600 hover:bg-gray-50"
+          className="mt-3 w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-2.5 sm:py-3 text-sm sm:text-base text-gray-600 hover:bg-gray-50 active:scale-[0.99] transition-all cursor-pointer"
         >
 
           <FiLogOut />
@@ -264,7 +264,7 @@ export default function CompanyAccessGate({ children }) {
         </button>
 
 
-        <p className="text-xs text-gray-400 mt-6">
+        <p className="text-[11px] sm:text-xs text-gray-400 mt-6 sm:mt-8">
           Perfect Fit Business Management
         </p>
 

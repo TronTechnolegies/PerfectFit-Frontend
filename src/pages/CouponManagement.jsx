@@ -97,107 +97,137 @@ export default function CouponManagement() {
   };
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex justify-between items-center">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Coupons & Offers</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">Coupons &amp; Offers</h1>
           <p className="text-gray-500 text-sm">Manage discount codes for your customers</p>
         </div>
         <button
           onClick={() => handleOpenModal()}
-          className="bg-pink-500 text-white px-6 py-2 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-pink-100 hover:bg-pink-600 transition"
+          className="w-full sm:w-auto bg-pink-500 text-white px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-pink-100 hover:bg-pink-600 transition"
         >
           <FiPlus /> Create New Coupon
         </button>
       </div>
 
+      {/* Coupons Table */}
       <div className="bg-white rounded-2xl border border-[#00000014] overflow-hidden">
         {loading ? (
-          <div className="p-20 flex justify-center">
+          <div className="p-16 sm:p-20 flex justify-center">
             <Loader />
           </div>
         ) : (
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b border-[#00000014] text-xs font-bold text-gray-400 uppercase tracking-widest">
-              <tr>
-                <th className="px-6 py-4">Code</th>
-                <th className="px-6 py-4">Discount</th>
-                <th className="px-6 py-4">Min. Purchase</th>
-                <th className="px-6 py-4">Validity</th>
-                <th className="px-6 py-4">Usage</th>
-                <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4 text-center">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#00000014]">
-              {coupons.length === 0 ? (
+          <div className="overflow-x-auto min-w-0">
+            <table className="w-full text-left min-w-[700px]">
+              <thead className="bg-gray-50 border-b border-[#00000014] text-xs font-bold text-gray-400 uppercase tracking-widest">
                 <tr>
-                  <td colSpan="7" className="px-6 py-10 text-center text-gray-400 italic">
-                    No active coupons found
-                  </td>
+                  <th className="px-4 sm:px-6 py-4">Code</th>
+                  <th className="px-4 sm:px-6 py-4">Discount</th>
+                  <th className="px-4 sm:px-6 py-4">Min. Purchase</th>
+                  <th className="px-4 sm:px-6 py-4">Validity</th>
+                  <th className="px-4 sm:px-6 py-4">Usage</th>
+                  <th className="px-4 sm:px-6 py-4">Status</th>
+                  <th className="px-4 sm:px-6 py-4 text-center">Actions</th>
                 </tr>
-              ) : (
-                coupons.map((c) => (
-                  <tr key={c.id} className="hover:bg-gray-50/50 transition">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <FiTag className="text-pink-500" />
-                        <span className="font-mono font-bold text-gray-700">{c.code}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 font-medium text-gray-800">
-                      {c.discount_type === "percentage" ? `${c.discount_value}% OFF` : `₹${c.discount_value} OFF`}
-                    </td>
-                    <td className="px-6 py-4 text-gray-600">₹{c.min_purchase_amount}</td>
-                    <td className="px-6 py-4">
-                      <div className="text-xs space-y-1">
-                        <p className="text-gray-400">Ends: {new Date(c.valid_to).toLocaleDateString()}</p>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-xs">
-                        <span className="font-bold text-gray-700">{c.used_count}</span>
-                        {c.usage_limit && <span className="text-gray-400"> / {c.usage_limit}</span>}
-                        <p className="text-[10px] text-gray-400 uppercase tracking-tighter">Redemptions</p>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          c.active ? "bg-green-100 text-green-600" : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        {c.active ? "Active" : "Paused"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex justify-center gap-3 text-gray-400">
-                        <FiEdit className="cursor-pointer hover:text-pink-500 transition" onClick={() => handleOpenModal(c)} />
-                        <FiTrash2 className="cursor-pointer hover:text-red-500 transition" onClick={() => handleDelete(c.id)} />
-                      </div>
+              </thead>
+              <tbody className="divide-y divide-[#00000014]">
+                {coupons.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" className="px-6 py-10 text-center text-gray-400 italic">
+                      No active coupons found
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  coupons.map((c) => (
+                    <tr key={c.id} className="hover:bg-gray-50/50 transition">
+                      <td className="px-4 sm:px-6 py-4">
+                        <div className="flex items-center gap-2">
+                          <FiTag className="text-pink-500 shrink-0" />
+                          <span className="font-mono font-bold text-gray-700">{c.code}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 sm:px-6 py-4 font-medium text-gray-800">
+                        {c.discount_type === "percentage" ? `${c.discount_value}% OFF` : `\u20B9${c.discount_value} OFF`}
+                      </td>
+                      <td className="px-4 sm:px-6 py-4 text-gray-600">\u20B9{c.min_purchase_amount}</td>
+                      <td className="px-4 sm:px-6 py-4">
+                        <div className="text-xs space-y-1">
+                          <p className="text-gray-400">Ends: {new Date(c.valid_to).toLocaleDateString()}</p>
+                        </div>
+                      </td>
+                      <td className="px-4 sm:px-6 py-4">
+                        <div className="text-xs">
+                          <span className="font-bold text-gray-700">{c.used_count}</span>
+                          {c.usage_limit && <span className="text-gray-400"> / {c.usage_limit}</span>}
+                          <p className="text-[10px] text-gray-400 uppercase tracking-tighter">Redemptions</p>
+                        </div>
+                      </td>
+                      <td className="px-4 sm:px-6 py-4">
+                        <span
+                          className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap ${
+                            c.active ? "bg-green-100 text-green-600" : "bg-gray-100 text-gray-400"
+                          }`}
+                        >
+                          {c.active ? "Active" : "Paused"}
+                        </span>
+                      </td>
+                      <td className="px-4 sm:px-6 py-4">
+                        <div className="flex justify-center gap-3 text-gray-400">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenModal(c)}
+                            className="p-1.5 rounded-lg hover:bg-pink-50 hover:text-pink-500 transition"
+                            title="Edit"
+                          >
+                            <FiEdit size={15} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(c.id)}
+                            className="p-1.5 rounded-lg hover:bg-red-50 hover:text-red-500 transition"
+                            title="Delete"
+                          >
+                            <FiTrash2 size={15} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
-      {/* MODAL */}
+      {/* Add/Edit Coupon Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-          <form onSubmit={handleSubmit} className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-100 animate-in zoom-in-95 duration-200">
-            <div className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
-              <h2 className="text-xl font-bold text-gray-800">{editingCoupon ? "Edit Coupon" : "Create New Coupon"}</h2>
-              <button type="button" onClick={() => setIsModalOpen(false)} className="p-2 hover:bg-white rounded-full transition">
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-3 sm:p-4 md:p-6 backdrop-blur-sm animate-in fade-in duration-200">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-gray-100 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col"
+          >
+            {/* Modal Header */}
+            <div className="px-5 sm:px-8 py-4 sm:py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-800">
+                {editingCoupon ? "Edit Coupon" : "Create New Coupon"}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="p-2 hover:bg-white rounded-full transition"
+              >
                 <FiX className="text-gray-400" />
               </button>
             </div>
 
-            <div className="p-8 space-y-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2 space-y-1">
+            {/* Modal Body */}
+            <div className="p-5 sm:p-8 space-y-5 flex-1 overflow-y-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Coupon Code — full width */}
+                <div className="col-span-1 sm:col-span-2 space-y-1">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Coupon Code</label>
                   <input
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-300 focus:ring-4 focus:ring-pink-50 outline-none transition-all font-mono uppercase font-bold"
@@ -208,6 +238,7 @@ export default function CouponManagement() {
                   />
                 </div>
 
+                {/* Discount Type */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Type</label>
                   <select
@@ -216,10 +247,11 @@ export default function CouponManagement() {
                     onChange={(e) => setFormData({ ...formData, discount_type: e.target.value })}
                   >
                     <option value="percentage">Percentage (%)</option>
-                    <option value="fixed">Fixed Amount (₹)</option>
+                    <option value="fixed">Fixed Amount (\u20B9)</option>
                   </select>
                 </div>
 
+                {/* Discount Value */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Value</label>
                   <input
@@ -232,8 +264,9 @@ export default function CouponManagement() {
                   />
                 </div>
 
+                {/* Min Purchase */}
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Min. Purchase (₹)</label>
+                  <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Min. Purchase (\u20B9)</label>
                   <input
                     type="number"
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-300 outline-none"
@@ -242,6 +275,7 @@ export default function CouponManagement() {
                   />
                 </div>
 
+                {/* Usage Limit */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Usage Limit</label>
                   <input
@@ -253,7 +287,8 @@ export default function CouponManagement() {
                   />
                 </div>
 
-                <div className="space-y-1 col-span-2">
+                {/* Valid To — full width */}
+                <div className="space-y-1 col-span-1 sm:col-span-2">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Valid To (Expiry Date)</label>
                   <input
                     type="datetime-local"
@@ -265,6 +300,7 @@ export default function CouponManagement() {
                 </div>
               </div>
 
+              {/* Active Status Toggle */}
               <div className="flex items-center gap-3 pt-2">
                 <input
                   type="checkbox"
@@ -279,11 +315,19 @@ export default function CouponManagement() {
               </div>
             </div>
 
-            <div className="px-8 py-5 border-t border-gray-100 bg-gray-50/50 flex justify-end gap-3">
-              <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-2 text-sm font-bold text-gray-400 hover:text-gray-600 transition">
+            {/* Modal Footer */}
+            <div className="px-5 sm:px-8 py-4 sm:py-5 border-t border-gray-100 bg-gray-50/50 flex flex-col-reverse sm:flex-row sm:justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="w-full sm:w-auto px-6 py-2.5 text-sm font-bold text-gray-400 hover:text-gray-600 transition border border-gray-200 rounded-xl sm:border-0 sm:rounded-none"
+              >
                 Cancel
               </button>
-              <button type="submit" className="bg-pink-500 text-white px-10 py-2.5 rounded-xl font-bold shadow-lg shadow-pink-100 hover:bg-pink-600 active:scale-95 transition">
+              <button
+                type="submit"
+                className="w-full sm:w-auto bg-pink-500 text-white px-10 py-2.5 rounded-xl font-bold shadow-lg shadow-pink-100 hover:bg-pink-600 active:scale-95 transition"
+              >
                 {editingCoupon ? "Update Coupon" : "Create Coupon"}
               </button>
             </div>

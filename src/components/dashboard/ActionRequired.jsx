@@ -36,11 +36,11 @@ export default function ActionRequired({ items = [] }) {
   };
 
   return (
-    <div className="bg-white p-5 rounded-xl border border-[#00000014] shadow-sm">
+    <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#00000014] shadow-sm">
       {/* HEADER */}
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h3 className="font-bold text-gray-800 tracking-tight">Action Required</h3>
+          <h3 className="font-bold text-gray-800 tracking-tight text-sm sm:text-base">Action Required</h3>
           <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Upcoming & Overdue Returns</p>
         </div>
         <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${items.length > 0 ? 'bg-orange-100 text-orange-600' : 'bg-gray-100 text-gray-400'}`}>
@@ -56,15 +56,15 @@ export default function ActionRequired({ items = [] }) {
           </div>
         ) : (
           items.map((item, i) => (
-            <div key={i} className="group p-3 rounded-xl border border-gray-50 hover:border-orange-100 hover:bg-orange-50/30 transition-all duration-300">
-              <div className="flex justify-between items-start">
-                <div className="flex gap-3">
-                  <div className={`p-2 rounded-lg ${item.is_overdue ? 'bg-red-100 text-red-500' : 'bg-orange-100 text-orange-500'}`}>
+            <div key={i} className="group p-2.5 sm:p-3 rounded-xl border border-gray-50 hover:border-orange-100 hover:bg-orange-50/30 transition-all duration-300">
+              <div className="flex justify-between items-start gap-2">
+                <div className="flex gap-2.5 sm:gap-3 min-w-0 flex-1">
+                  <div className={`p-2 rounded-lg shrink-0 ${item.is_overdue ? 'bg-red-100 text-red-500' : 'bg-orange-100 text-orange-500'}`}>
                     <FiAlertCircle size={14} />
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-800">{item.customer}</p>
-                    <p className="text-[10px] text-gray-500 font-medium">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-gray-800 truncate">{item.customer}</p>
+                    <p className="text-[10px] text-gray-500 font-medium truncate">
                       {item.item} • <span className={item.is_overdue ? 'text-red-500 font-bold' : 'text-orange-500 font-bold'}>
                         {item.is_overdue ? 'Overdue' : `Due ${new Date(item.due_date).toLocaleDateString()}`}
                       </span>
@@ -74,11 +74,11 @@ export default function ActionRequired({ items = [] }) {
 
                 <button 
                   onClick={() => handleRemind(item)}
-                  className="p-2 text-gray-400 hover:text-green-500 hover:bg-green-50 rounded-lg transition-colors flex items-center gap-1"
+                  className="p-1.5 sm:p-2 text-gray-400 hover:text-green-500 hover:bg-green-50 rounded-lg transition-colors flex items-center gap-1 shrink-0"
                   title="Remind via WhatsApp"
                 >
                   <FiMessageCircle size={16} />
-                  <span className="text-[10px] font-bold uppercase hidden group-hover:block">Remind</span>
+                  <span className="text-[10px] font-bold uppercase hidden sm:group-hover:block">Remind</span>
                 </button>
               </div>
             </div>

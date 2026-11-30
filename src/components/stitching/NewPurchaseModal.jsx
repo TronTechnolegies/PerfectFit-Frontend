@@ -196,16 +196,16 @@ export default function NewPurchaseModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[60] p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[60] p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200"
+        className="bg-white w-full max-w-md max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col"
       >
 
         {/* HEADER */}
 
-        <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100 bg-gray-50/30">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
 
           <div className="flex items-center gap-3">
 
@@ -215,7 +215,7 @@ export default function NewPurchaseModal({
 
             <div>
 
-              <h2 className="text-lg font-bold text-gray-800">
+              <h2 className="text-base sm:text-lg font-bold text-gray-800">
                 Record Purchase
               </h2>
 
@@ -231,14 +231,14 @@ export default function NewPurchaseModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 hover:text-gray-600"
+            className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 hover:text-gray-600 cursor-pointer"
           >
             <FiX />
           </button>
 
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 flex-1 overflow-y-auto">
 
           {/* MATERIAL SELECT */}
 
@@ -287,7 +287,7 @@ export default function NewPurchaseModal({
 
           {/* QUANTITY & COST */}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
             {/* QUANTITY */}
 
@@ -394,13 +394,13 @@ export default function NewPurchaseModal({
 
         {/* FOOTER */}
 
-        <div className="px-6 py-5 bg-gray-50/30 border-t border-gray-100 flex justify-end gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-5 bg-gray-50/30 border-t border-gray-100 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 shrink-0">
 
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:shadow-sm transition-all text-sm"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:shadow-sm transition-all text-sm border border-gray-200 sm:border-transparent cursor-pointer"
           >
             Cancel
           </button>
@@ -418,7 +418,7 @@ export default function NewPurchaseModal({
               quantity < 0.01 ||
               costPerUnit < 0
             }
-            className="px-8 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm flex items-center gap-2"
+            className="w-full sm:w-auto px-8 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
 
             {saving ? (

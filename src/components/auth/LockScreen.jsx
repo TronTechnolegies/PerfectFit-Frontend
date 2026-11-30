@@ -88,32 +88,32 @@ export default function LockScreen() {
 
 
   return (
-    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-[#FDF2F5] flex items-center justify-center p-3 sm:p-4 md:p-6 font-sans">
 
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-pink-100 p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-pink-100 p-5 sm:p-8">
 
         {/* LOGO */}
 
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
 
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-5">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-4 sm:mb-5">
 
             <FiLock size={32} />
 
           </div>
 
-          <h1 className="text-3xl font-black text-gray-800">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight">
             Perfect Fit
           </h1>
 
-          <p className="text-sm text-gray-400 mt-2">
+          <p className="text-xs sm:text-sm text-gray-400 mt-1.5 sm:mt-2">
             Sign in to manage your business
           </p>
 
         </div>
 
         {successMessage && (
-        <div className="mb-5 bg-green-50 text-green-700 text-sm p-3 rounded-xl">
+        <div className="mb-5 bg-green-50 text-green-700 text-xs sm:text-sm p-3 rounded-xl border border-green-100">
           {successMessage}
         </div>
       )}
@@ -123,20 +123,20 @@ export default function LockScreen() {
 
         <form
           onSubmit={handleLogin}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
 
           {/* USERNAME */}
 
           <div>
 
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
               Username
             </label>
 
             <div className="relative">
 
-              <FiUser className="absolute left-4 top-4 text-gray-400" />
+              <FiUser className="absolute left-4 top-3.5 sm:top-4 text-gray-400" />
 
               <input
                 type="text"
@@ -146,7 +146,7 @@ export default function LockScreen() {
                   setUsername(e.target.value)
                 }
                 autoComplete="username"
-                className="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl outline-none focus:border-pink-500"
+                className="w-full pl-11 pr-4 py-2.5 sm:py-3.5 text-sm sm:text-base border border-gray-200 rounded-xl outline-none focus:border-pink-500 transition-colors"
                 required
               />
 
@@ -159,13 +159,13 @@ export default function LockScreen() {
 
           <div>
 
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
               Password
             </label>
 
             <div className="relative">
 
-              <FiLock className="absolute left-4 top-4 text-gray-400" />
+              <FiLock className="absolute left-4 top-3.5 sm:top-4 text-gray-400" />
 
               <input
                 type={
@@ -177,7 +177,7 @@ export default function LockScreen() {
                   setPassword(e.target.value)
                 }
                 autoComplete="current-password"
-                className="w-full pl-11 pr-12 py-3.5 border border-gray-200 rounded-xl outline-none focus:border-pink-500"
+                className="w-full pl-11 pr-12 py-2.5 sm:py-3.5 text-sm sm:text-base border border-gray-200 rounded-xl outline-none focus:border-pink-500 transition-colors"
                 required
               />
 
@@ -186,7 +186,7 @@ export default function LockScreen() {
                 onClick={() =>
                   setShowPassword(!showPassword)
                 }
-                className="absolute right-4 top-4 text-gray-400"
+                className="absolute right-4 top-3.5 sm:top-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
                 aria-label={
                   showPassword
                     ? "Hide password"
@@ -209,7 +209,7 @@ export default function LockScreen() {
           {/* ERROR MESSAGE */}
 
           {error && (
-            <div className="bg-red-50 text-red-600 text-sm p-3 rounded-xl">
+            <div className="bg-red-50 text-red-600 text-xs sm:text-sm p-3 rounded-xl border border-red-100">
               {error}
             </div>
           )}
@@ -220,7 +220,7 @@ export default function LockScreen() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-pink-500 hover:bg-pink-600 text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-pink-500 hover:bg-pink-600 active:scale-[0.99] text-white py-3 sm:py-3.5 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-pink-100"
           >
 
             {loading ? (
@@ -236,9 +236,9 @@ export default function LockScreen() {
 
         </form>
 
-        <div className="mt-6 text-center">
+        <div className="mt-5 sm:mt-6 text-center">
 
-        <p className="text-sm text-gray-500 mb-3">
+        <p className="text-xs sm:text-sm text-gray-500 mb-2 sm:mb-3">
           Don't have an account?
         </p>
 
@@ -252,14 +252,14 @@ export default function LockScreen() {
             setShowRegister(true);
 
           }}
-          className="w-full border border-pink-500 text-pink-600 hover:bg-pink-50 py-3 rounded-xl font-semibold"
+          className="w-full border border-pink-500 text-pink-600 hover:bg-pink-50 active:scale-[0.99] py-2.5 sm:py-3 rounded-xl font-semibold text-sm sm:text-base transition-all cursor-pointer"
         >
           Start 7-Day Free Trial
         </button>
 
       </div>
 
-        <p className="text-center text-xs text-gray-400 mt-8">
+        <p className="text-center text-[11px] sm:text-xs text-gray-400 mt-6 sm:mt-8">
           Perfect Fit Business Management
         </p>
 

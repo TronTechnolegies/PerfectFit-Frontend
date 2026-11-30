@@ -262,30 +262,31 @@ function CompanyDetailsModal({
 
   return (
 
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs overflow-hidden">
 
-      <div className="bg-white w-full max-w-3xl rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white w-full max-w-3xl rounded-2xl shadow-xl max-h-[90vh] flex flex-col overflow-hidden">
 
         {/* MODAL HEADER */}
 
-        <div className="flex justify-between items-center p-6 border-b border-gray-100">
+        <div className="shrink-0 flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100">
 
-          <h2 className="text-lg font-bold text-gray-800">
+          <h2 className="text-base sm:text-lg font-bold text-gray-800">
             Company Details
           </h2>
 
           <button
             onClick={onClose}
             disabled={saving}
-            className="text-gray-500 hover:text-red-500 disabled:opacity-50"
+            className="text-gray-400 hover:text-red-500 disabled:opacity-50 p-1 rounded-lg transition-colors cursor-pointer"
+            aria-label="Close modal"
           >
-            <FiX size={24} />
+            <FiX size={22} />
           </button>
 
         </div>
 
 
-        <div className="p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
 
           {loading && (
             <div className="h-48 flex justify-center items-center">
@@ -314,28 +315,28 @@ function CompanyDetailsModal({
 
               {/* COMPANY INFO */}
 
-              <div className="flex flex-wrap justify-between gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
 
                 <div>
 
-                  <h2 className="text-2xl font-bold text-gray-800">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-800">
                     {company.name}
                   </h2>
 
-                  <p className="text-sm text-gray-500 mt-1">
-                    Company ID: {company.id}
+                  <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                    Company ID: #{company.id}
                   </p>
 
                 </div>
 
-                <span className={`h-fit px-3 py-1 rounded-full text-xs font-semibold ${status.style}`}>
+                <span className={`w-fit px-3 py-1 rounded-full text-xs font-semibold ${status.style}`}>
                   {status.label}
                 </span>
 
               </div>
 
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
                 {[
                   ["Email", company.email],
@@ -351,10 +352,10 @@ function CompanyDetailsModal({
 
                   <div
                     key={label}
-                    className="bg-gray-50 rounded-xl p-4"
+                    className="bg-gray-50 rounded-xl p-3 sm:p-4"
                   >
 
-                    <p className="text-xs text-gray-500 mb-1">
+                    <p className="text-xs text-gray-500 mb-0.5 sm:mb-1">
                       {label}
                     </p>
 
@@ -373,18 +374,18 @@ function CompanyDetailsModal({
 
               <div className="border border-gray-200 rounded-xl p-4">
 
-                <h3 className="font-semibold text-gray-800 mb-2">
+                <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
                   Company Status
                 </h3>
 
-                <p className="text-sm text-gray-500 mb-4">
+                <p className="text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4">
                   Suspended companies cannot access business modules.
                 </p>
 
                 <button
                   onClick={handleStatusChange}
                   disabled={saving}
-                  className={`px-5 py-2.5 rounded-lg text-white text-sm font-medium disabled:opacity-50 ${
+                  className={`w-full sm:w-auto px-5 py-2.5 rounded-lg text-white text-sm font-medium disabled:opacity-50 transition-colors cursor-pointer ${
                     company.is_active
                       ? "bg-red-500 hover:bg-red-600"
                       : "bg-green-500 hover:bg-green-600"
@@ -411,24 +412,24 @@ function CompanyDetailsModal({
                 className="border border-gray-200 rounded-xl p-4"
             >
 
-                <h3 className="font-semibold text-gray-800">
+                <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
                 Free Trial Management
                 </h3>
 
-                <p className="text-sm text-gray-500 mt-1 mb-4">
+                <p className="text-xs sm:text-sm text-gray-500 mt-0.5 mb-3 sm:mb-4">
                 Extend, reduce or end the company free trial.
                 </p>
 
 
                 {/* REMAINING DAYS */}
 
-                <div className="bg-gray-50 rounded-xl p-4 mb-4">
+                <div className="bg-gray-50 rounded-xl p-3.5 sm:p-4 mb-4">
 
-                <p className="text-sm text-gray-500">
+                <p className="text-xs sm:text-sm text-gray-500">
                     Trial Days Remaining
                 </p>
 
-                <h2 className="text-2xl font-bold text-pink-600 mt-1">
+                <h2 className="text-2xl sm:text-3xl font-bold text-pink-600 mt-1">
                     {company.trial_days_remaining} days
                 </h2>
 
@@ -437,7 +438,7 @@ function CompanyDetailsModal({
 
                 {/* TRIAL ACTIONS */}
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
 
                 <input
                     type="number"
@@ -447,7 +448,7 @@ function CompanyDetailsModal({
                     onChange={(e) => setDays(e.target.value)}
                     disabled={saving}
                     required
-                    className="w-28 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:border-pink-500"
+                    className="w-full sm:w-28 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:border-pink-500 text-sm"
                 />
 
 
@@ -456,7 +457,7 @@ function CompanyDetailsModal({
                 <button
                     type="submit"
                     disabled={saving}
-                    className="bg-pink-500 hover:bg-pink-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50"
+                    className="w-full sm:w-auto bg-pink-500 hover:bg-pink-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50 transition-colors cursor-pointer text-center"
                 >
                     Extend Trial
                 </button>
@@ -471,7 +472,7 @@ function CompanyDetailsModal({
                     new Date(company.trial_ends_at).getTime() <= Date.now()
                     }
                     onClick={() => handleAdjustTrial("reduce")}
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50"
+                    className="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50 transition-colors cursor-pointer text-center"
                 >
                     Reduce Trial
                 </button>
@@ -486,7 +487,7 @@ function CompanyDetailsModal({
                     new Date(company.trial_ends_at).getTime() <= Date.now()
                     }
                     onClick={() => handleAdjustTrial("end")}
-                    className="bg-red-500 hover:bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50"
+                    className="w-full sm:w-auto bg-red-500 hover:bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-50 transition-colors cursor-pointer text-center"
                 >
                     End Trial
                 </button>
@@ -502,13 +503,13 @@ function CompanyDetailsModal({
 
               <div>
 
-                <h3 className="font-semibold text-gray-800 mb-3">
+                <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-2.5 sm:mb-3">
                   Company Members ({company.total_members ?? 0})
                 </h3>
 
-                <div className="overflow-x-auto border border-gray-100 rounded-xl">
+                <div className="overflow-x-auto border border-gray-100 rounded-xl min-w-0">
 
-                  <table className="w-full text-sm text-left whitespace-nowrap">
+                  <table className="w-full text-sm text-left whitespace-nowrap min-w-[500px]">
 
                     <thead className="bg-gray-50 text-gray-500">
 
@@ -714,15 +715,15 @@ export default function PlatformCompanies({
 
       {/* HEADER */}
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
 
         <div>
 
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight">
             {trialOnly ? "Free Trial Management" : "Companies Management"}
           </h1>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Manage registered companies and their access.
           </p>
 
@@ -731,7 +732,7 @@ export default function PlatformCompanies({
         <button
         onClick={handleRefresh}
         disabled={loading}
-        className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm hover:bg-gray-50 disabled:opacity-50"
+        className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm hover:bg-gray-50 disabled:opacity-50 transition-colors cursor-pointer shadow-xs"
         >
         <FiRefreshCw
             className={loading ? "animate-spin" : ""}
@@ -745,7 +746,7 @@ export default function PlatformCompanies({
 
       {/* SEARCH AND FILTER */}
 
-      <div className="bg-white border border-gray-100 rounded-2xl p-4 flex flex-wrap gap-4 items-center">
+      <div className="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center shadow-xs">
 
         <form
           onSubmit={handleSearch}
@@ -754,20 +755,20 @@ export default function PlatformCompanies({
 
           <div className="relative flex-1 min-w-0">
 
-            <FiSearch className="absolute left-3 top-3.5 text-gray-400" />
+            <FiSearch className="absolute left-3 top-3 sm:top-3.5 text-gray-400" />
 
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, email or phone..."
-              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-pink-500 text-sm"
+              className="w-full pl-10 pr-4 py-2.5 sm:py-3 border border-gray-200 rounded-xl outline-none focus:border-pink-500 text-sm"
             />
 
           </div>
 
           <button
             type="submit"
-            className="bg-pink-500 text-white px-4 rounded-xl text-sm"
+            className="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
           >
             Search
           </button>
@@ -781,7 +782,7 @@ export default function PlatformCompanies({
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="border border-gray-200 rounded-xl px-4 py-3 outline-none text-sm"
+          className="w-full sm:w-auto border border-gray-200 rounded-xl px-4 py-2.5 sm:py-3 outline-none text-sm bg-white cursor-pointer"
         >
 
           {!trialOnly && (
@@ -803,12 +804,12 @@ export default function PlatformCompanies({
 
       {/* COMPANY TABLE */}
 
-      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-gray-100 rounded-2xl shadow-xs overflow-hidden">
 
 
-        <div className="p-5 border-b border-gray-100">
+        <div className="p-4 sm:p-5 border-b border-gray-100">
 
-          <h2 className="font-semibold text-gray-800">
+          <h2 className="font-semibold text-gray-800 text-base sm:text-lg">
             Companies ({count})
           </h2>
 
@@ -829,9 +830,9 @@ export default function PlatformCompanies({
 
         ) : (
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto min-w-0">
 
-            <table className="w-full text-sm text-left whitespace-nowrap">
+            <table className="w-full text-sm text-left whitespace-nowrap min-w-[700px]">
 
               <thead className="bg-gray-50 text-gray-500">
 
@@ -949,9 +950,9 @@ export default function PlatformCompanies({
 
         {/* PAGINATION */}
 
-        <div className="flex items-center justify-between p-4 border-t border-gray-100">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-gray-100">
 
-          <p className="text-sm text-gray-500">
+          <p className="text-xs sm:text-sm text-gray-500">
             Page {page} of {Math.max(1, Math.ceil(count / 20))}
           </p>
 
@@ -960,7 +961,8 @@ export default function PlatformCompanies({
             <button
               disabled={!hasPrevious || loading}
               onClick={() => setPage((prev) => prev - 1)}
-              className="p-2 border border-gray-200 rounded-lg disabled:opacity-40"
+              className="p-2 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 transition-colors cursor-pointer"
+              aria-label="Previous page"
             >
               <FiChevronLeft />
             </button>
@@ -968,7 +970,8 @@ export default function PlatformCompanies({
             <button
               disabled={!hasNext || loading}
               onClick={() => setPage((prev) => prev + 1)}
-              className="p-2 border border-gray-200 rounded-lg disabled:opacity-40"
+              className="p-2 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 transition-colors cursor-pointer"
+              aria-label="Next page"
             >
               <FiChevronRight />
             </button>

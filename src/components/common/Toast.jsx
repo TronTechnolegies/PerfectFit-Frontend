@@ -16,8 +16,8 @@ export default function Toast({ message, type = "success", onClose }) {
   };
 
   return (
-    <div className="fixed top-5 right-5 z-50">
-      <div className={`px-4 py-3 rounded-lg shadow border border-[#00000014] ${styles[type]}`}>
+    <div className="fixed top-4 right-4 z-50 max-w-[calc(100vw-2rem)]">
+      <div className={`px-4 py-3 rounded-lg shadow border border-[#00000014] text-sm break-words ${styles[type]}`}>
         {message}
       </div>
     </div>

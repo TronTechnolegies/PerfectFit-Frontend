@@ -46,8 +46,8 @@ export default function PurchaseHistoryTable() {
       </div>
 
       <div className="bg-white rounded-xl border border-[#00000014] overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
+        <div className="overflow-x-auto min-w-0">
+          <table className="w-full text-sm text-left min-w-[600px]">
             <thead className="bg-gray-50/50 text-gray-400 border-b border-[#00000014]">
               <tr>
                 <th className="p-4 font-bold uppercase tracking-wider text-[10px]">Date</th>
@@ -101,16 +101,16 @@ export default function PurchaseHistoryTable() {
         </div>
 
         {/* FOOTER / PAGINATION */}
-        <div className="flex justify-between items-center p-4 border-t border-gray-100 bg-gray-50/30">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, purchases.length)} of {purchases.length} records
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-3.5 sm:p-4 border-t border-gray-100 bg-gray-50/30">
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center sm:text-left">
+            {`Showing ${indexOfFirstItem + 1} to ${Math.min(indexOfLastItem, purchases.length)} of ${purchases.length} records`}
           </p>
           
-          <div className="flex gap-1">
+          <div className="flex items-center gap-1">
             <button 
               disabled={currentPage === 1}
               onClick={() => paginate(currentPage - 1)}
-              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
               <FiChevronLeft size={14} />
             </button>
@@ -125,7 +125,7 @@ export default function PurchaseHistoryTable() {
             <button 
               disabled={currentPage === totalPages || totalPages === 0}
               onClick={() => paginate(currentPage + 1)}
-              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="p-1.5 border border-gray-200 rounded-lg hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
               <FiChevronRight size={14} />
             </button>

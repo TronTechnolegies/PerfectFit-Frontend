@@ -129,27 +129,27 @@ export default function GenerateInvoiceModal({ onClose }) {
   const inv = getInvoiceData();
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[100] p-4 backdrop-blur-sm">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-[100] p-3 sm:p-4 md:p-6 backdrop-blur-sm overflow-hidden">
+      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* HEADER */}
-        <div className="flex justify-between items-center px-8 py-5 border-b border-gray-100 bg-gray-50/30">
+        <div className="flex justify-between items-center px-4 sm:px-8 py-3.5 sm:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
           <div>
-            <h2 className="text-xl font-bold text-gray-800">Generate Invoice</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-800">Generate Invoice</h2>
             <p className="text-xs text-gray-400 mt-0.5">Select an order to view and download invoice</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all">
+          <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all cursor-pointer">
             <FiX className="text-gray-400" />
           </button>
         </div>
 
         {/* SELECTOR */}
-        <div className="p-6 bg-gray-50/50 border-b border-gray-100 space-y-4">
-          <div className="flex gap-2 p-1 bg-gray-200/50 rounded-xl w-fit">
+        <div className="p-4 sm:p-6 bg-gray-50/50 border-b border-gray-100 space-y-3 sm:space-y-4 shrink-0">
+          <div className="flex gap-1.5 sm:gap-2 p-1 bg-gray-200/50 rounded-xl w-full sm:w-fit overflow-x-auto no-scrollbar">
             {["stitching", "rental", "accessory"].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === tab ? "bg-white text-pink-500 shadow-sm" : "text-gray-500 hover:text-gray-700"
                 }`}
               >
@@ -176,13 +176,14 @@ export default function GenerateInvoiceModal({ onClose }) {
         </div>
 
         {/* PREVIEW */}
-        <div className="flex-1 overflow-y-auto p-8 bg-slate-50">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 md:p-8 bg-slate-50">
           {selectedOrder ? (
-            <div
-              ref={invoiceRef}
-              className="bg-white mx-auto w-full p-16 font-sans relative overflow-hidden"
-              style={{ minHeight: "297mm", color: '#1f2937', boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' }}
-            >
+            <div className="overflow-x-auto min-w-0">
+              <div
+                ref={invoiceRef}
+                className="bg-white mx-auto w-full min-w-[540px] p-8 sm:p-12 md:p-16 font-sans relative overflow-hidden"
+                style={{ minHeight: "297mm", color: '#1f2937', boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' }}
+              >
               {/* Watermark/Accent */}
               <div className="absolute top-0 right-0 w-64 h-64 rounded-full -mr-32 -mt-32 opacity-30" style={{ backgroundColor: '#fdf2f8' }} />
               <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full -ml-48 -mb-48 opacity-30" style={{ backgroundColor: '#f8fafc' }} />
@@ -315,6 +316,7 @@ export default function GenerateInvoiceModal({ onClose }) {
                   <p className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: '#9ca3af' }}>Thank you for your business.</p>
                 </div>
               </div>
+              </div>
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-gray-300 border-2 border-dashed border-gray-200 rounded-2xl py-20">
@@ -325,17 +327,17 @@ export default function GenerateInvoiceModal({ onClose }) {
         </div>
 
         {/* MODAL FOOTER */}
-        <div className="px-8 py-5 border-t border-gray-100 bg-gray-50 flex justify-end gap-3">
+        <div className="px-4 sm:px-8 py-3.5 sm:py-5 border-t border-gray-100 bg-gray-50 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 shrink-0">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:transition-all text-sm"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-white hover:transition-all text-sm cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleDownload}
             disabled={!selectedOrder}
-            className="px-10 py-2.5 bg-slate-700 text-white rounded-xl font-bold shadow-lg shadow-slate-200 hover:bg-slate-800 transition-all text-sm flex items-center gap-2 active:scale-95 disabled:opacity-50"
+            className="w-full sm:w-auto px-8 sm:px-10 py-2.5 bg-slate-700 text-white rounded-xl font-bold shadow-lg shadow-slate-200 hover:bg-slate-800 transition-all text-sm flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             <FiDownload /> Download Invoice
           </button>
