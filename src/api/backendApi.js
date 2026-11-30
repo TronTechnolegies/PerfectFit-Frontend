@@ -1,12 +1,15 @@
 import axios from "axios";
 
 const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "/api";
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://perfectfit-be.onrender.com/api";
 
 export const getServerUrl = (path = "") => {
   if (path.startsWith("http")) return path;
 
-  const base = import.meta.env.VITE_API_DOMAIN || "";
+  const base =
+    import.meta.env.VITE_API_DOMAIN ||
+    "https://perfectfit-be.onrender.com";
 
   return `${base}${path}`;
 };
