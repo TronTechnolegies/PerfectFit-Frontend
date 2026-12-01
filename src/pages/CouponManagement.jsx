@@ -151,7 +151,7 @@ export default function CouponManagement() {
                       <td className="px-4 sm:px-6 py-4 font-medium text-gray-800">
                         {c.discount_type === "percentage" ? `${c.discount_value}% OFF` : `\u20B9${c.discount_value} OFF`}
                       </td>
-                      <td className="px-4 sm:px-6 py-4 text-gray-600">\u20B9{c.min_purchase_amount}</td>
+                      <td className="px-4 sm:px-6 py-4 text-gray-600"> ₹{Number(c.min_purchase_amount || 0).toLocaleString("en-IN")}</td>
                       <td className="px-4 sm:px-6 py-4">
                         <div className="text-xs space-y-1">
                           <p className="text-gray-400">Ends: {new Date(c.valid_to).toLocaleDateString()}</p>
