@@ -7,6 +7,7 @@ import {
   FiScissors,
   FiSettings,
   FiTag,
+  FiLogOut,
   FiX,
 } from "react-icons/fi";
 
@@ -27,7 +28,7 @@ export default function Sidebar({
   sidebarOpen = false,
   setSidebarOpen,
 }) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   const company = user?.company;
 
@@ -203,6 +204,19 @@ export default function Sidebar({
         </div>
 
       </div>
+
+      {/* LOGOUT */}
+      <div className="mt-auto shrink-0 border-t border-pink-100 p-4">
+        <button
+          type="button"
+          onClick={logout}
+          className="flex items-center gap-3 w-full px-3 py-3 rounded-lg text-sm font-medium text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
+        >
+          <FiLogOut size={18} />
+          Logout
+        </button>
+      </div>
+
     </aside>
   );
 }

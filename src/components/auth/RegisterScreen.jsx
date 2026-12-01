@@ -90,6 +90,12 @@ export default function RegisterScreen({
     if (loading) return;
 
     setErrors({});
+    if (form.phone.trim() && !/^[0-9]{10}$/.test(form.phone.trim())) {
+      setErrors({
+        phone: "Phone number must contain exactly 10 digits.",
+      });
+      return;
+    }
 
     if (form.password !== form.confirm_password) {
 
@@ -212,6 +218,9 @@ export default function RegisterScreen({
                   id={field.name}
                   name={field.name}
                   type={field.type}
+                  inputMode={
+                        field.name === "phone" ? "numeric" : undefined
+                      }
                   value={form[field.name]}
                   onChange={handleChange}
                   required={field.required}

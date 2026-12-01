@@ -12,3 +12,16 @@ export function getDashboardData(range = "6m") {
   return api.get(`/get-dashboard-data/?range=${range}`);
 }
 
+export function getExpenseCategories() {
+  return api.get("/expense-categories/");
+}
+
+export function createExpenseCategory(data) {
+  return api.post("/expense-categories/", data);
+}
+
+// GET FULL EXPENSE HISTORY
+
+export function getAllExpenses(params = {}) {
+  return api.get("/expenses/", { params });
+}

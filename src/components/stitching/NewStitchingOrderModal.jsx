@@ -1,7 +1,7 @@
-import { FiX, FiScissors, FiTag, FiCheckCircle, FiDownload } from "react-icons/fi";
+import { FiX, FiScissors, FiCheckCircle, FiDownload } from "react-icons/fi";
 import { getMaterials } from "../../api/materialApi";
 import { createStitchingOrder } from "../../api/stitchingApi";
-import { validateCoupon } from "../../api/couponApi";
+import CouponSelector, { useOrderCoupon } from "../common/CouponSelector";
 import Toast from "../common/Toast";
 import InvoiceModal from "../common/InvoiceModal";
 import { useEffect, useState } from "react";
@@ -48,36 +48,15 @@ export default function NewStitchingOrderModal({ onClose, onSave }) {
     }));
   };
 
-  const [couponCode, setCouponCode] = useState("");
-  const [couponData, setCouponData] = useState(null);
-  const [couponError, setCouponError] = useState("");
-  const [validatingCoupon, setValidatingCoupon] = useState(false);
-
-  const handleApplyCoupon = async () => {
-    if (!couponCode) return;
-    setValidatingCoupon(true);
-    setCouponError("");
-    try {
-      const res = await validateCoupon(couponCode, form.total_amount);
-      if (res.data.valid) {
-        setCouponData(res.data);
-      } else {
-        setCouponError(res.data.message);
-        setCouponData(null);
-      }
-    } catch (err) {
-      setCouponError("Invalid coupon code");
-      setCouponData(null);
-    } finally {
-      setValidatingCoupon(false);
-    }
-  };
+  const coupon = useOrderCoupon(form.total_amount);
+  const { couponData, couponBlocking } = coupon;
 
   const [successData, setSuccessData] = useState(null);
   const [showInvoice, setShowInvoice] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving || couponBlocking) return;
     setSaving(true);
     try {
       const total = Number(form.total_amount);
@@ -256,33 +235,14 @@ export default function NewStitchingOrderModal({ onClose, onSave }) {
           </section>
 
           {/* COUPON SECTION */}
+
           <section className="pt-4 border-t border-gray-50">
-            <h3 className="text-xs font-bold text-pink-500 uppercase tracking-widest mb-3 sm:mb-4">Offers & Coupons</h3>
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
-              <div className="flex-1 relative">
-                <FiTag className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-pink-300 outline-none text-sm font-mono font-bold"
-                  placeholder="ENTER COUPON CODE"
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={handleApplyCoupon}
-                disabled={validatingCoupon || !couponCode}
-                className="w-full sm:w-auto px-6 py-2.5 sm:py-2 bg-gray-800 text-white rounded-xl font-bold text-sm hover:bg-black transition disabled:opacity-50 cursor-pointer shrink-0"
-              >
-                {validatingCoupon ? "..." : "Apply"}
-              </button>
-            </div>
-            {couponError && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1">{couponError}</p>}
-            {couponData && (
-              <p className="text-[10px] text-green-600 font-bold mt-1 ml-1 flex items-center gap-1">
-                <FiCheckCircle /> Coupon Applied: ₹{couponData.discount_amount} off
-              </p>
-            )}
+
+            <CouponSelector
+              coupon={coupon}
+              disabled={saving}
+            />
+
           </section>
 
           {/* DATES & PRICING */}
@@ -427,7 +387,7 @@ export default function NewStitchingOrderModal({ onClose, onSave }) {
           </button>
           <button
             type="submit"
-            disabled={saving}
+            disabled={saving || couponBlocking}
             className="w-full sm:w-auto px-8 sm:px-10 py-2.5 bg-pink-500 text-white rounded-xl font-bold shadow-lg shadow-pink-200 hover:bg-pink-600 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             {saving ? "Creating..." : "Confirm & Save Order"}

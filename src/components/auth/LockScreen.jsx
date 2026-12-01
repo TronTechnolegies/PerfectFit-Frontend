@@ -131,7 +131,7 @@ export default function LockScreen() {
           <div>
 
             <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
-              Username
+              Email
             </label>
 
             <div className="relative">
@@ -140,7 +140,7 @@ export default function LockScreen() {
 
               <input
                 type="text"
-                placeholder="Enter username"
+                placeholder="Enter email"
                 value={username}
                 onChange={(e) =>
                   setUsername(e.target.value)

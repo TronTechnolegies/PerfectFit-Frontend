@@ -9,10 +9,9 @@ import {
   FiPhone,
   FiMail,
   FiMapPin,
-  FiTag,
   FiPercent
 } from "react-icons/fi";
-import { validateCoupon } from "../../api/couponApi";
+import CouponSelector, { useOrderCoupon } from "../common/CouponSelector";
 import { recordAccessorySale, updateAccessorySale } from "../../api/accessoriesApi";
 import Toast from "../common/Toast";
 import InvoiceModal from "../common/InvoiceModal";
@@ -52,31 +51,9 @@ export default function SellAccessoryModal({ onClose, onSave, accessory, sale = 
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const [couponCode, setCouponCode] = useState("");
-  const [couponData, setCouponData] = useState(null);
-  const [couponError, setCouponError] = useState("");
-  const [validatingCoupon, setValidatingCoupon] = useState(false);
-
-  const handleApplyCoupon = async () => {
-    if (!couponCode) return;
-    setValidatingCoupon(true);
-    setCouponError("");
-    try {
-      const subtotal = Number(accessory?.price || 0) * Number(form.quantity);
-      const res = await validateCoupon(couponCode, subtotal);
-      if (res.data.valid) {
-        setCouponData(res.data);
-      } else {
-        setCouponError(res.data.message);
-        setCouponData(null);
-      }
-    } catch (err) {
-      setCouponError("Invalid coupon code");
-      setCouponData(null);
-    } finally {
-      setValidatingCoupon(false);
-    }
-  };
+  const couponSubtotal = Number(accessory?.price || 0) * Number(form.quantity || 0);
+  const coupon = useOrderCoupon(couponSubtotal);
+  const { couponCode, couponData, couponBlocking } = coupon;
 
   const unitPrice = sale
     ? (
@@ -119,6 +96,16 @@ export default function SellAccessoryModal({ onClose, onSave, accessory, sale = 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (saving || (!sale && couponBlocking)) return;
+
+    if (!sale && Number(form.discount || 0) + Number(couponData?.discount_amount || 0) > couponSubtotal) {
+      setToast({
+        message: "Total discount cannot exceed subtotal",
+        type: "error"
+      });
+      return;
+    }
     if (!form.customer_name || !form.quantity) return;
 
     // Check stock only for new sales or if quantity increased
@@ -399,32 +386,16 @@ export default function SellAccessoryModal({ onClose, onSave, accessory, sale = 
                 </div>
 
                 {/* COUPON INPUT */}
+
                 {!sale && (
-                <div className="space-y-2 pt-2">
-                   <label className="text-[10px] font-bold text-gray-500 ml-1 flex items-center gap-1">
-                      <FiTag size={10} /> Have a Coupon?
-                   </label>
-                   <div className="flex flex-col sm:flex-row gap-2">
-                      <input
-                        type="text"
-                        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 focus:border-green-300 outline-none text-xs font-mono font-bold uppercase"
-                        placeholder="COUPON CODE"
-                        value={couponCode}
-                        onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                      />
-                      <button
-                        type="button"
-                        onClick={handleApplyCoupon}
-                        disabled={validatingCoupon || !couponCode}
-                        className="w-full sm:w-auto px-4 py-2 bg-gray-800 text-white rounded-lg text-xs font-bold hover:bg-black transition disabled:opacity-50 cursor-pointer shrink-0"
-                      >
-                        {validatingCoupon ? "..." : "Apply"}
-                      </button>
-                   </div>
-                   {couponError && <p className="text-[9px] text-red-500 font-bold ml-1">{couponError}</p>}
-                   {couponData && <p className="text-[9px] text-green-600 font-bold ml-1">✓ Applied!</p>}
-                </div>
+                  <div className="space-y-2 pt-2">
+                    <CouponSelector
+                      coupon={coupon}
+                      disabled={saving}
+                    />
+                  </div>
                 )}
+
 
                 {sale && (
                   <div className="bg-gray-50 rounded-xl p-4 space-y-3">
@@ -538,6 +509,7 @@ export default function SellAccessoryModal({ onClose, onSave, accessory, sale = 
             type="submit"
             disabled={
               saving ||
+              (!sale && couponBlocking) ||
               (!sale && Number(form.quantity) > Number(accessory?.stock ?? 0)) ||
               (sale && (Number(form.quantity) - Number(sale.quantity)) > Number(accessory?.stock ?? 0))
             }

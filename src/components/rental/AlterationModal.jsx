@@ -6,7 +6,12 @@ export default function AlterationModal({ order, onClose }) {
   const [alterations, setAlterations] = useState([]);
   const [types, setTypes] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  
   const [adding, setAdding] = useState(false);
+  const isClosed =
+  order.is_returned ||
+  ["RETURNED", "CANCELLED"].includes(order.status);
 
   // New alteration form state
     const [newAlt, setNewAlt] = useState({
@@ -48,9 +53,13 @@ export default function AlterationModal({ order, onClose }) {
 
   const handleCreate = async (e) => {
     e.preventDefault();
-    if (!newAlt.product_id || !newAlt.alteration_type_id || !newAlt.expected_completion_date) {
-        alert("Please fill all required fields");
-        return;
+    if (
+      !newAlt.product_id ||
+      !newAlt.alteration_area.trim() ||
+      !newAlt.expected_completion_date
+    ) {
+      alert("Please fill all required fields");
+      return;
     }
     try {
       await createAlteration({
@@ -58,13 +67,16 @@ export default function AlterationModal({ order, onClose }) {
         ...newAlt
       });
       setAdding(false);
-            setNewAlt({
-        product_id: order.items?.length === 1 ? order.items[0].product.id : "",
-        alteration_area: "",
-        notes: "",
-        expected_completion_date: "",
-        restore_after_return: false
-      });
+          setNewAlt({
+            product_id:
+              order.items?.length === 1
+                ? order.items[0].product_id
+                : "",
+            alteration_area: "",
+            notes: "",
+            expected_completion_date: "",
+            restore_after_return: false
+          });
       fetchData();
     } catch (err) {
       console.error(err);
@@ -98,7 +110,7 @@ export default function AlterationModal({ order, onClose }) {
         <div className="flex justify-between items-center px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 border-b border-gray-100 bg-gray-50/30 shrink-0">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-gray-800">Alterations for ORD-{order.id.toString().padStart(4, '0')}</h2>
-            <p className="text-xs text-gray-400 mt-0.5">{order.customer?.name} - {order.status.replace("_", " ")}</p>
+            <p className="text-xs text-gray-400 mt-0.5">{order.customer_name || "Customer"} -{" "}{order.status?.replaceAll("_", " ") || ""}</p>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-white hover:shadow-sm rounded-full transition-all text-gray-400 cursor-pointer">
             <FiX />
@@ -109,7 +121,7 @@ export default function AlterationModal({ order, onClose }) {
           
           <div className="flex justify-between items-center gap-2">
             <h3 className="text-sm font-bold text-gray-700">Existing Alterations</h3>
-            {!adding && (
+            {!adding && !isClosed && (
               <button 
                 onClick={() => setAdding(true)}
                 className="flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 bg-pink-50 text-pink-600 rounded-lg text-xs font-bold hover:bg-pink-100 transition-colors cursor-pointer shrink-0"
@@ -119,7 +131,7 @@ export default function AlterationModal({ order, onClose }) {
             )}
           </div>
 
-          {adding && (
+          {adding && !isClosed && (
             <form onSubmit={handleCreate} className="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-pink-100 space-y-4 animate-in fade-in slide-in-from-top-2">
               <div className="flex justify-between items-center mb-2">
                   <h4 className="text-xs font-bold text-pink-500 uppercase tracking-widest">New Alteration</h4>
@@ -127,19 +139,33 @@ export default function AlterationModal({ order, onClose }) {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">Product</label>
-                  <select 
-                    value={newAlt.product_id}
-                    onChange={e => setNewAlt({...newAlt, product_id: e.target.value})}
-                    className="w-full px-3.5 sm:px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-100 focus:border-pink-400 outline-none transition-all"
-                    required
-                  >
-                    <option value="">Select product...</option>
-                    {order.items?.map(item => (
-                      <option key={item.product.id} value={item.product.id}>{item.product.name} ({item.unit?.unit_id})</option>
-                    ))}
-                  </select>
-                </div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                  Product
+                </label>
+
+                <select
+                  value={newAlt.product_id}
+                  onChange={(e) =>
+                    setNewAlt({
+                      ...newAlt,
+                      product_id: e.target.value,
+                    })
+                  }
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-100 focus:border-pink-400 outline-none transition-all"
+                  required
+                >
+                  <option value="">Select product...</option>
+
+                  {order.items?.map((item, index) => (
+                    <option
+                      key={`${item.product_id}-${item.unit_id || index}`}
+                      value={item.product_id}
+                    >
+                      {item.product_name} ({item.unit_id || "No Unit"})
+                    </option>
+                  ))}
+                </select>
+              </div>
                 <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs font-semibold text-gray-600 mb-1.5">Alteration Area (e.g. Hip, Sleeve)</label>
                   <input 
@@ -216,6 +242,7 @@ export default function AlterationModal({ order, onClose }) {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                       <select
+                          disabled={isClosed}
                           value={alt.status}
                           onChange={(e) => handleStatusChange(alt.id, e.target.value)}
                           className={`text-xs font-bold px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none ${getStatusColor(alt.status)}`}

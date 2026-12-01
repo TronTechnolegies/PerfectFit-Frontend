@@ -13,3 +13,8 @@ export const getAccessorySales = () => api.get("/accessories/sales/");
 export const recordAccessorySale = (data) => api.post("/accessories/sales/create/", data);
 export const updateAccessorySale = (id, data) => api.put(`/accessories/sales/${id}/update/`, data);
 export const deleteAccessorySale = (id) => api.delete(`/accessories/sales/${id}/delete/`);
+export const getAccessoryCategories = () =>
+  api.get("/accessories/categories/");
+
+export const createAccessoryCategory = (data) =>
+  api.post("/accessories/categories/create/", data);
